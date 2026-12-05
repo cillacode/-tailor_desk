@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clients</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.nv{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#5E5E6E;min-width:56px;padding-top:8px}
+.nv svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #EFEFF4}
+input::placeholder{color:#76768A}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#F7F7FA;font-family:Inter,system-ui,sans-serif;color:#16161D">
+<div style="padding:20px 20px 100px;display:flex;flex-direction:column;gap:16px">
+
+<header style="display:flex;align-items:center;justify-content:space-between">
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600">Clients</h1>
+<a href="ClientProfile.dc.html" style="height:44px;padding:0 16px;border-radius:12px;background:{{accent}};color:#fff;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M12 5v14M5 12h14"/></svg>Add client</a>
+</header>
+
+<label style="display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;background:#fff;border:1px solid #E7E7EE;border-radius:14px">
+<svg aria-hidden="true" viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:#5E5E6E;stroke-width:1.8;stroke-linecap:round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+<input type="search" placeholder="Search by name or phone" aria-label="Search clients" style="flex:1;border:0;outline:0;font:inherit;font-size:15px;background:transparent">
+</label>
+
+<div style="display:flex;gap:8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{t.pick}}" style="height:36px;padding:0 14px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid {{t.bd}};background:{{t.bg}};color:{{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+
+<section style="background:#fff;border:1px solid #E7E7EE;border-radius:18px;overflow:hidden">
+<sc-for list="{{shown}}" as="c" hint-placeholder-count="7">
+<a href="ClientProfile.dc.html" class="row">
+<div style="width:44px;height:44px;border-radius:50%;background:#F8ECEF;color:{{accent}};display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex-shrink:0">{{c.ini}}</div>
+<div style="flex:1;min-width:0">
+<p style="margin:0;font-size:15px;font-weight:600">{{c.name}}</p>
+<p style="margin:2px 0 0;font-size:12px;color:#5E5E6E">{{c.phone}} · {{c.orders}}</p>
+</div>
+<div style="text-align:right">
+<p style="margin:0;font-size:13px;font-weight:600;color:{{c.owColor}}">{{c.owed}}</p>
+<p style="margin:2px 0 0;font-size:11px;color:#5E5E6E">{{c.owLabel}}</p>
+</div>
+</a>
+</sc-for>
+</section>
+</div>
+
+<nav style="position:absolute;left:0;right:0;bottom:0;height:78px;background:#fff;border-top:1px solid #E7E7EE;display:flex;justify-content:space-around;align-items:flex-start">
+<a href="Main.dc.html" class="nv"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="Clients.dc.html" class="nv" style="color:{{accent}}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.6 3.5 6"/></svg>Clients</a>
+<a href="NewOrder.dc.html" aria-label="New order" style="width:52px;height:52px;margin-top:-16px;border-radius:16px;background:{{accent}};color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(30,30,60,.18)"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M12 5v14M5 12h14"/></svg></a>
+<a href="Orders.dc.html" class="nv"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v2H9zM9 10h6M9 14h6M9 18h3"/></svg>Orders</a>
+<a href="Settings.dc.html" class="nv"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7B1832","options":["#7B1832","#0F766E","#4F46E5","#1D4ED8"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'All' }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#7B1832';
+    const all = [
+      ['AO', 'Amaka Obi', '0803 412 7781', '3 orders', 45000],
+      ['CE', 'Chidi Eze', '0812 990 3410', '1 order', 60000],
+      ['FB', 'Funke Bello', '0706 221 5590', '5 orders', 0],
+      ['IM', 'Ibrahim Musa', '0809 553 0142', '2 orders', 35000],
+      ['KA', 'Kemi Adeyemi', '0701 884 2203', '4 orders', 0],
+      ['NO', 'Ngozi Okafor', '0815 330 9921', '2 orders', 25000],
+      ['TJ', 'Tunde Johnson', '0802 671 4458', '1 order', 20000]
+    ].map(([ini, name, phone, orders, ow]) => ({
+      ini, name, phone, orders, ow,
+      owed: ow ? '₦' + ow.toLocaleString('en-NG') : 'Paid up',
+      owLabel: ow ? 'balance' : 'no balance',
+      owColor: ow ? '#C2410C' : '#166534'
+    }));
+    const tab = this.state.tab;
+    const shown = tab === 'Owing' ? all.filter((c) => c.ow) : tab === 'Paid up' ? all.filter((c) => !c.ow) : all;
+    const tabs = ['All', 'Owing', 'Paid up'].map((label) => {
+      const on = label === tab;
+      return { label, pick: () => this.setState({ tab: label }), bg: on ? accent : '#fff', fg: on ? '#fff' : '#3F3F4E', bd: on ? accent : '#E7E7EE' };
+    });
+    return { accent, tabs, shown };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice preview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.k{margin:0;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5E5E6E}
+.tr{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.sb{flex:1;height:48px;border-radius:12px;border:1px solid #E7E7EE;background:#fff;font:inherit;font-size:14px;font-weight:600;color:#16161D;display:flex;align-items:center;justify-content:center;gap:6px}
+</style>
+</helmet>
+<div style="width:390px;height:980px;position:relative;overflow:hidden;background:#EDEDF2;font-family:Inter,system-ui,sans-serif;color:#16161D">
+<div style="padding:16px 16px 170px;display:flex;flex-direction:column;gap:14px">
+
+<header style="display:flex;align-items:center;gap:12px">
+<a href="Orders.dc.html" aria-label="Back" style="width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid #E7E7EE;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1 style="margin:0;flex:1;font-size:17px;font-weight:600">Invoice INV-0042</h1>
+<span style="font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:#FFF4E5;color:#92400E">Part paid</span>
+</header>
+
+<article style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(20,20,40,.08);display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div style="display:flex;gap:10px;align-items:center">
+<div style="width:40px;height:40px;border-radius:10px;background:{{accent}};color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700">TS</div>
+<div><p style="margin:0;font-weight:700;font-size:15px">Tolu Stitches</p><p style="margin:1px 0 0;font-size:11px;color:#5E5E6E">12 Admiralty Way, Lekki · 0810 000 0000</p></div>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<p style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;color:{{accent}}">INVOICE</p>
+<div style="text-align:right;font-size:12px;color:#3F3F4E"><p style="margin:0">No. INV-0042</p><p style="margin:1px 0 0">Issued 28 Nov 2026</p><p style="margin:1px 0 0">Due 18 Dec 2026</p></div>
+</div>
+<div style="background:#F7F7FA;border-radius:10px;padding:10px 12px">
+<p class="k">Bill to</p>
+<p style="margin:3px 0 0;font-size:14px;font-weight:600">Amaka Obi</p>
+<p style="margin:1px 0 0;font-size:12px;color:#3F3F4E">0803 412 7781 · Lekki, Lagos</p>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;padding-bottom:6px;border-bottom:1px solid #E7E7EE"><p class="k">Aso-ebi gown × 1</p><p class="k">Amount</p></div>
+<sc-for list="{{items}}" as="i" hint-placeholder-count="5">
+<div class="tr" style="padding:6px 0;border-bottom:1px solid #F1F1F5"><span>{{i.k}}</span><span style="font-weight:500">{{i.v}}</span></div>
+</sc-for>
+</div>
+<div>
+<div class="tr"><span style="color:#5E5E6E">Subtotal</span><span>₦95,000</span></div>
+<div class="tr"><span style="color:#5E5E6E">Discount</span><span>₦0</span></div>
+<div class="tr" style="font-weight:700;font-size:14px;padding-top:6px"><span>Total</span><span>₦95,000</span></div>
+<div class="tr"><span style="color:#5E5E6E">Deposit paid · 28 Nov (transfer)</span><span>− ₦50,000</span></div>
+</div>
+<div style="background:#F8ECEF;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+<span style="font-size:13px;font-weight:600;color:#5A0F22">Balance due</span>
+<span style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:#5A0F22">₦45,000</span>
+</div>
+<div style="border-top:1px dashed #DCDCE5;padding-top:12px;display:flex;flex-direction:column;gap:3px">
+<p class="k">Pay by bank transfer</p>
+<p style="margin:0;font-size:13px">[Bank name] · [Account number]</p>
+<p style="margin:0;font-size:13px">Account name: Tolu Stitches</p>
+<p style="margin:6px 0 0;font-size:12px;color:#5E5E6E">Balance due on collection. Thank you for your patronage!</p>
+</div>
+</article>
+</div>
+
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 16px 22px;background:#fff;border-top:1px solid #E7E7EE;display:flex;flex-direction:column;gap:10px">
+<a href="WhatsApp.dc.html" style="height:52px;border-radius:14px;background:#25D366;color:#073B1F;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2 2.2 4.2 5 5l1-1.3"/></svg>Send on WhatsApp</a>
+<div style="display:flex;gap:10px">
+<button type="button" class="sb"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Save PDF</button>
+<button type="button" class="sb" style="color:{{accent}}">Record payment</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7B1832","options":["#7B1832","#0F766E","#4F46E5","#1D4ED8"]},"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const items = [['Sewing', '₦55,000'], ['Lining', '₦8,000'], ['Stones & beading', '₦20,000'], ['Zip & buttons', '₦2,000'], ['Express (7 days)', '₦10,000']].map(([k, v]) => ({ k, v }));
+    return { accent: this.props.accent ?? '#7B1832', items };
+  }
+}
+</script>
+</body>
+</html>

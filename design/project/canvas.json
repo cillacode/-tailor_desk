@@ -1,0 +1,20 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-05T10:00:00Z"},"title":"Tailor Desk – App Design","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":390,"h":844,"title":"1 · Dashboard","is_interactive":true},
+"Clients.dc.html":{"x":470,"y":0,"w":390,"h":844,"title":"2a · Clients","is_interactive":true},
+"ClientProfile.dc.html":{"x":940,"y":0,"w":390,"h":1040,"title":"2b · Client profile & measurements","is_interactive":true},
+"NewOrder.dc.html":{"x":1410,"y":0,"w":390,"h":1420,"title":"3 · New order & costs","is_interactive":true},
+"Orders.dc.html":{"x":0,"y":1840,"w":390,"h":844,"title":"4 · Orders by status","is_interactive":true},
+"Invoice.dc.html":{"x":470,"y":1840,"w":390,"h":980,"title":"5a · Invoice preview","is_interactive":true},
+"WhatsApp.dc.html":{"x":940,"y":1840,"w":390,"h":844,"title":"5b · Send on WhatsApp","is_interactive":true},
+"Settings.dc.html":{"x":1410,"y":1840,"w":390,"h":980,"title":"6 · Settings","is_interactive":true},
+"DesktopDashboard.dc.html":{"x":0,"y":3440,"w":1280,"h":820,"title":"Laptop · Dashboard","expand":"fill","is_interactive":true}
+},
+"order":["Main.dc.html","Clients.dc.html","ClientProfile.dc.html","NewOrder.dc.html","Orders.dc.html","Invoice.dc.html","WhatsApp.dc.html","Settings.dc.html","DesktopDashboard.dc.html"],
+"notes":{
+"t1":{"x":0,"y":-300,"text":"Phone · Home, clients, new order","kind":"title1","maxW":1800},
+"t2":{"x":0,"y":1540,"text":"Phone · Orders, invoice, WhatsApp, settings","kind":"title1","maxW":1800},
+"t3":{"x":0,"y":3140,"text":"Laptop view","kind":"title1","maxW":1280},
+"n1":{"x":1880,"y":0,"w":300,"text":"Tap the bottom menu in Play mode to move between screens. Change the accent colour from Tweaks.","fill":"blue"}
+},
+"designSystems":[]}

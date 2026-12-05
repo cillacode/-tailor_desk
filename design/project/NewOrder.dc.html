@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New order</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.card{background:#fff;border:1px solid #E7E7EE;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.lb{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#3F3F4E}
+.in{height:46px;border:1px solid #DCDCE5;border-radius:12px;padding:0 12px;font:inherit;font-size:15px;font-weight:500;color:#16161D;background:#fff;box-sizing:border-box;width:100%}
+h2{margin:0;font-size:15px;font-weight:600}
+</style>
+</helmet>
+<div style="width:390px;height:1420px;position:relative;overflow:hidden;background:#F7F7FA;font-family:Inter,system-ui,sans-serif;color:#16161D">
+<div style="padding:16px 20px 170px;display:flex;flex-direction:column;gap:14px">
+
+<header style="display:flex;align-items:center;gap:12px">
+<a href="Main.dc.html" aria-label="Close" style="width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid #E7E7EE;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">New order</h1>
+</header>
+
+<section class="card">
+<h2>Client</h2>
+<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #E7E7EE;border-radius:12px">
+<div style="width:40px;height:40px;border-radius:50%;background:#F8ECEF;color:{{accent}};display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px">AO</div>
+<div style="flex:1"><p style="margin:0;font-size:14px;font-weight:600">Amaka Obi</p><p style="margin:2px 0 0;font-size:12px;color:#5E5E6E">0803 412 7781 · measurements from 12 Nov</p></div>
+<a href="Clients.dc.html" style="font-size:13px;font-weight:600;color:{{accent}}">Change</a>
+</div>
+</section>
+
+<section class="card">
+<h2>Garment</h2>
+<label class="lb">Style<select class="in"><option>Aso-ebi gown</option><option>Agbada set</option><option>Kaftan</option><option>Ankara skirt</option><option>Suit</option></select></label>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label class="lb">Fabric<input class="in" value="Client's lace"></label>
+<label class="lb">Quantity<input class="in" type="number" value="1"></label>
+</div>
+<button type="button" style="height:76px;border:1.5px dashed #C9C9D6;border-radius:12px;background:#FAFAFC;font:inherit;font-size:13px;font-weight:600;color:#3F3F4E;display:flex;align-items:center;justify-content:center;gap:8px"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Add style or fabric photo</button>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label class="lb">Fitting date<input class="in" value="10 Dec 2026"></label>
+<label class="lb">Due date<input class="in" value="18 Dec 2026"></label>
+</div>
+</section>
+
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>Costs</h2><span style="font-size:12px;color:#5E5E6E">in ₦</span></div>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="flex:1;font-size:14px;font-weight:500">{{l.label}}</span>
+<input class="in" style="width:130px;text-align:right" inputmode="numeric" aria-label="{{l.label}} cost" value="{{l.val}}" onChange="{{l.set}}">
+</div>
+</sc-for>
+<button type="button" style="height:44px;border-radius:12px;border:1px solid #E7E7EE;background:#fff;font:inherit;font-size:14px;font-weight:600;color:{{accent}}">+ Add cost line</button>
+<div style="height:1px;background:#EFEFF4"></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="flex:1;font-size:14px;font-weight:500">Discount</span><input class="in" style="width:130px;text-align:right" inputmode="numeric" aria-label="Discount" value="{{discount}}" onChange="{{setDiscount}}"></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="flex:1;font-size:14px;font-weight:500">Deposit paid</span><input class="in" style="width:130px;text-align:right" inputmode="numeric" aria-label="Deposit paid" value="{{deposit}}" onChange="{{setDeposit}}"></div>
+<label class="lb">Notes for invoice<input class="in" value="Balance due on collection"></label>
+</section>
+</div>
+
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 20px 22px;background:#fff;border-top:1px solid #E7E7EE;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div><p style="margin:0;font-size:12px;color:#5E5E6E">Total</p><p style="margin:2px 0 0;font-size:17px;font-weight:600">{{total}}</p></div>
+<div style="text-align:right"><p style="margin:0;font-size:12px;color:#5E5E6E">Balance due</p><p style="margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;color:{{accent}}">{{balance}}</p></div>
+</div>
+<a href="Invoice.dc.html" style="height:52px;border-radius:14px;background:{{accent}};color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600">Save &amp; create invoice</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7B1832","options":["#7B1832","#0F766E","#4F46E5","#1D4ED8"]},"$preview":{"width":390,"height":1420}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { c: { Sewing: '55000', Lining: '8000', 'Stones & beading': '20000', 'Zip & buttons': '2000', 'Express (7 days)': '10000' }, discount: '0', deposit: '50000' };
+  }
+  renderVals() {
+    const n = (v) => Number(String(v).replace(/[^0-9]/g, '')) || 0;
+    const f = (v) => '₦' + v.toLocaleString('en-NG');
+    const c = this.state.c;
+    const lines = Object.keys(c).map((label) => ({
+      label, val: c[label],
+      set: (e) => this.setState({ c: { ...this.state.c, [label]: e.target.value } })
+    }));
+    const total = Object.values(c).reduce((s, v) => s + n(v), 0) - n(this.state.discount);
+    return {
+      accent: this.props.accent ?? '#7B1832',
+      lines,
+      discount: this.state.discount,
+      deposit: this.state.deposit,
+      setDiscount: (e) => this.setState({ discount: e.target.value }),
+      setDeposit: (e) => this.setState({ deposit: e.target.value }),
+      total: f(total),
+      balance: f(Math.max(0, total - n(this.state.deposit)))
+    };
+  }
+}
+</script>
+</body>
+</html>

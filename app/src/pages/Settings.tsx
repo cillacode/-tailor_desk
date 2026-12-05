@@ -1,0 +1,239 @@
+import { useEffect, useState, type ReactNode } from 'react'
+import { supabase, uploadFile } from '../lib/supabase'
+import { useAuth } from '../lib/auth'
+import { naira, toAmount } from '../lib/format'
+import type { PricePreset, Shop } from '../lib/types'
+import { Button, Card, ErrorNote, Field, MoneyInput, PageTitle, Segmented, TextArea } from '../components/ui'
+import { ShopBadge } from '../components/Layout'
+import { CloseIcon, LogoutIcon } from '../components/Icons'
+
+type Editable = Omit<Shop, 'owner_id'>
+
+export default function Settings() {
+  const { shop, session, refreshShop, signOut } = useAuth()
+  const [form, setForm] = useState<Editable | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [presets, setPresets] = useState<PricePreset[]>([])
+  const [np, setNp] = useState({ style: '', label: 'Sewing', amount: '' })
+  const [newPassword, setNewPassword] = useState('')
+  const [pwNote, setPwNote] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (shop) {
+      const { owner_id: _ignored, ...rest } = shop
+      void _ignored
+      setForm(rest)
+    }
+  }, [shop])
+
+  async function loadPresets() {
+    const { data } = await supabase.from('price_presets').select('*').order('style')
+    setPresets((data as PricePreset[]) ?? [])
+  }
+  useEffect(() => {
+    loadPresets()
+  }, [])
+
+  if (!form) return null
+  const set = <K extends keyof Editable>(k: K, v: Editable[K]) => {
+    setSaved(false)
+    setForm((f) => (f ? { ...f, [k]: v } : f))
+  }
+
+  async function save() {
+    setSaving(true)
+    setError(null)
+    const { error } = await supabase.from('shops').update(form as Editable).eq('owner_id', session!.user.id)
+    setSaving(false)
+    if (error) return setError(error.message)
+    setSaved(true)
+    refreshShop()
+  }
+
+  async function onLogo(file: File | undefined) {
+    if (!file || !session) return
+    try {
+      set('logo_url', await uploadFile(session.user.id, 'logo', file))
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e))
+    }
+  }
+
+  async function addPreset() {
+    if (!np.style.trim() || !np.label.trim()) return
+    const { error } = await supabase
+      .from('price_presets')
+      .insert({ style: np.style.trim(), label: np.label.trim(), amount: toAmount(np.amount) })
+    if (error) return setError(error.message)
+    setNp({ style: np.style, label: 'Sewing', amount: '' })
+    loadPresets()
+  }
+
+  async function removePreset(p: PricePreset) {
+    await supabase.from('price_presets').delete().eq('id', p.id)
+    loadPresets()
+  }
+
+  async function changePassword() {
+    setPwNote(null)
+    const { error } = await supabase.auth.updateUser({ password: newPassword })
+    setPwNote(error ? error.message : 'Password changed.')
+    if (!error) setNewPassword('')
+  }
+
+  return (
+    <div className="mx-auto flex max-w-3xl flex-col gap-4">
+      <PageTitle>Settings</PageTitle>
+      {error && <ErrorNote message={error} />}
+
+      <Section title="Shop">
+        <div className="flex items-center gap-3.5">
+          {form.logo_url ? (
+            <img src={form.logo_url} alt="Shop logo" className="h-16 w-16 rounded-[14px] object-cover" />
+          ) : (
+            <ShopBadge size={64} />
+          )}
+          <label className="cursor-pointer rounded-[10px] border border-line px-3 py-2 text-[13px] font-semibold text-accent">
+            {form.logo_url ? 'Change logo' : 'Upload logo'}
+            <input type="file" accept="image/*" className="sr-only" onChange={(e) => onLogo(e.target.files?.[0])} />
+          </label>
+          {form.logo_url && (
+            <button type="button" className="text-[13px] font-semibold text-muted" onClick={() => set('logo_url', '')}>
+              Remove
+            </button>
+          )}
+        </div>
+        <Field label="Shop name" value={form.name} onChange={(e) => set('name', e.target.value)} />
+        <Field label="Phone" type="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
+        <Field label="Address" value={form.address} onChange={(e) => set('address', e.target.value)} />
+      </Section>
+
+      <Section title="Invoice">
+        <Field
+          label="Invoice number prefix"
+          value={form.invoice_prefix}
+          onChange={(e) => set('invoice_prefix', e.target.value)}
+          hint="Invoices are numbered automatically, e.g. INV-0001"
+        />
+        <Field label="Footer note" value={form.footer_note} onChange={(e) => set('footer_note', e.target.value)} />
+        <Field label="Bank name" value={form.bank_name} onChange={(e) => set('bank_name', e.target.value)} />
+        <div className="grid grid-cols-2 gap-2.5">
+          <Field
+            label="Account number"
+            inputMode="numeric"
+            value={form.account_number}
+            onChange={(e) => set('account_number', e.target.value)}
+          />
+          <Field label="Account name" value={form.account_name} onChange={(e) => set('account_name', e.target.value)} />
+        </div>
+      </Section>
+
+      <Section title="WhatsApp">
+        <div className="flex flex-col gap-1.5 text-xs font-semibold text-body">
+          Send invoices as
+          <Segmented
+            label="Send invoices as"
+            value={form.send_as}
+            onChange={(v) => set('send_as', v)}
+            options={[
+              { id: 'pdf', label: 'PDF' },
+              { id: 'image', label: 'Image' },
+            ]}
+          />
+        </div>
+        <TextArea label="Invoice message" rows={7} value={form.wa_template} onChange={(e) => set('wa_template', e.target.value)} />
+        <TextArea label="“Order ready” message" rows={3} value={form.ready_template} onChange={(e) => set('ready_template', e.target.value)} />
+        <p className="m-0 text-xs text-muted">
+          These words are filled in for you: {'{client}'} {'{invoice}'} {'{shop}'} {'{style}'} {'{total}'} {'{paid}'}{' '}
+          {'{balance}'} {'{due}'}
+        </p>
+      </Section>
+
+      <Section title="Measurements">
+        <Segmented
+          label="Measurement unit"
+          value={form.unit}
+          onChange={(v) => set('unit', v)}
+          options={[
+            { id: 'in', label: 'Inches' },
+            { id: 'cm', label: 'cm' },
+          ]}
+        />
+      </Section>
+
+      <div className="sticky bottom-24 z-10 md:bottom-4">
+        <Button onClick={save} disabled={saving} className="w-full shadow-lg">
+          {saving ? 'Saving…' : saved ? 'Saved ✓' : 'Save settings'}
+        </Button>
+      </div>
+
+      <Section title="Price presets">
+        <p className="m-0 text-xs text-muted">
+          Save your usual prices. When you type the style on a new order, you can fill the costs in one tap.
+        </p>
+        {presets.map((p) => (
+          <div key={p.id} className="flex items-center justify-between border-t border-line-soft pt-2 text-sm">
+            <span>
+              <span className="font-semibold">{p.style}</span> · {p.label}
+            </span>
+            <span className="flex items-center gap-1 font-semibold">
+              {naira(p.amount)}
+              <button
+                type="button"
+                aria-label={`Remove ${p.style} ${p.label}`}
+                onClick={() => removePreset(p)}
+                className="flex h-9 w-9 items-center justify-center text-muted"
+              >
+                <CloseIcon width={16} height={16} />
+              </button>
+            </span>
+          </div>
+        ))}
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-[1.4fr_1fr_1fr_auto] md:items-end">
+          <Field label="Style" placeholder="e.g. Agbada set" value={np.style} onChange={(e) => setNp({ ...np, style: e.target.value })} />
+          <Field label="Cost name" value={np.label} onChange={(e) => setNp({ ...np, label: e.target.value })} />
+          <label className="flex flex-col gap-1.5 text-xs font-semibold text-body">
+            Amount (₦)
+            <MoneyInput label="Preset amount" value={np.amount} onChange={(v) => setNp({ ...np, amount: v })} />
+          </label>
+          <Button variant="secondary" className="self-end text-accent" onClick={addPreset}>
+            Add
+          </Button>
+        </div>
+      </Section>
+
+      <Section title="Account">
+        <p className="m-0 text-sm text-muted">Signed in as {session?.user.email}</p>
+        <div className="flex items-end gap-2">
+          <Field
+            label="New password"
+            type="password"
+            autoComplete="new-password"
+            minLength={6}
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            className="flex-1"
+          />
+          <Button variant="secondary" onClick={changePassword} disabled={newPassword.length < 6}>
+            Change
+          </Button>
+        </div>
+        {pwNote && <p className="m-0 text-sm text-body">{pwNote}</p>}
+        <Button variant="danger" onClick={signOut}>
+          <LogoutIcon width={18} height={18} /> Sign out
+        </Button>
+      </Section>
+    </div>
+  )
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="m-0 px-1 text-xs font-semibold uppercase tracking-wider text-muted">{title}</p>
+      <Card className="flex flex-col gap-3.5 p-4">{children}</Card>
+    </div>
+  )
+}

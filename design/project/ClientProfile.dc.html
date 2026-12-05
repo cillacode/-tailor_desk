@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Client profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.card{background:#fff;border:1px solid #E7E7EE;border-radius:18px;padding:16px}
+.act{flex:1;height:64px;border-radius:14px;background:#fff;border:1px solid #E7E7EE;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600}
+.act svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</helmet>
+<div style="width:390px;height:1040px;position:relative;overflow:hidden;background:#F7F7FA;font-family:Inter,system-ui,sans-serif;color:#16161D">
+<div style="padding:16px 20px 110px;display:flex;flex-direction:column;gap:16px">
+
+<header style="display:flex;align-items:center;justify-content:space-between">
+<a href="Clients.dc.html" aria-label="Back to clients" style="width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid #E7E7EE;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M15 5l-7 7 7 7"/></svg></a>
+<span style="font-size:15px;font-weight:600">Client</span>
+<button type="button" style="height:44px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid #E7E7EE;font:inherit;font-size:14px;font-weight:600;color:{{accent}}">Edit</button>
+</header>
+
+<section style="display:flex;align-items:center;gap:14px">
+<div style="width:64px;height:64px;border-radius:50%;background:#F8ECEF;color:{{accent}};display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">AO</div>
+<div>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Amaka Obi</h1>
+<p style="margin:2px 0 0;font-size:13px;color:#5E5E6E">0803 412 7781 · Lekki, Lagos</p>
+<p style="margin:2px 0 0;font-size:13px;color:#5E5E6E">Client since March 2025</p>
+</div>
+</section>
+
+<div style="display:flex;gap:10px">
+<a href="#" class="act"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>Call</a>
+<a href="WhatsApp.dc.html" class="act"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>
+<a href="Invoice.dc.html" class="act"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Invoices</a>
+</div>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div>
+<h2 style="margin:0;font-size:15px;font-weight:600">Measurements</h2>
+<p style="margin:2px 0 0;font-size:12px;color:#5E5E6E">Taken 12 Nov 2026 · inches</p>
+</div>
+<button type="button" style="height:36px;padding:0 12px;border-radius:10px;border:1px solid #E7E7EE;background:#fff;font:inherit;font-size:13px;font-weight:600;color:{{accent}}">Update</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{meas}}" as="m" hint-placeholder-count="12">
+<div style="background:#F7F7FA;border-radius:10px;padding:8px 10px">
+<p style="margin:0;font-size:11px;color:#5E5E6E">{{m.k}}</p>
+<p style="margin:2px 0 0;font-size:16px;font-weight:600">{{m.v}}</p>
+</div>
+</sc-for>
+</div>
+<p style="margin:0;font-size:13px;color:#3F3F4E;background:#FFFBEB;border-radius:10px;padding:10px 12px">Note: likes a loose fit on the arms. Prefers concealed zips.</p>
+<a href="#" style="font-size:13px;font-weight:600;color:{{accent}}">View previous measurements (2)</a>
+</section>
+
+<section class="card" style="padding:6px 16px">
+<h2 style="margin:10px 0 4px;font-size:15px;font-weight:600">Orders</h2>
+<sc-for list="{{orders}}" as="o" hint-placeholder-count="3">
+<a href="Invoice.dc.html" style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #EFEFF4">
+<div>
+<p style="margin:0;font-size:14px;font-weight:600">{{o.item}}</p>
+<p style="margin:2px 0 0;font-size:12px;color:#5E5E6E">{{o.no}} · {{o.date}}</p>
+</div>
+<div style="text-align:right">
+<p style="margin:0;font-size:14px;font-weight:600">{{o.total}}</p>
+<p style="margin:2px 0 0;font-size:12px;font-weight:600;color:{{o.c}}">{{o.state}}</p>
+</div>
+</a>
+</sc-for>
+</section>
+</div>
+
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 20px 22px;background:#fff;border-top:1px solid #E7E7EE">
+<a href="NewOrder.dc.html" style="height:52px;border-radius:14px;background:{{accent}};color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600">New order for Amaka</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7B1832","options":["#7B1832","#0F766E","#4F46E5","#1D4ED8"]},"$preview":{"width":390,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const meas = [['Bust', '38'], ['Waist', '31'], ['Hips', '42'], ['Shoulder', '15.5'], ['Sleeve', '22'], ['Round arm', '12'], ['Dress length', '58'], ['Blouse length', '24'], ['Under bust', '33'], ['Neck', '14'], ['Thigh', '24'], ['Skirt length', '40']].map(([k, v]) => ({ k, v }));
+    const orders = [
+      { item: 'Aso-ebi gown', no: 'INV-0042', date: '28 Nov 2026', total: '₦95,000', state: '₦45,000 owed', c: '#C2410C' },
+      { item: 'Ankara two-piece', no: 'INV-0031', date: '2 Oct 2026', total: '₦40,000', state: 'Paid', c: '#166534' },
+      { item: 'Office dress ×2', no: 'INV-0017', date: '14 Jul 2026', total: '₦50,000', state: 'Paid', c: '#166534' }
+    ];
+    return { accent: this.props.accent ?? '#7B1832', meas, orders };
+  }
+}
+</script>
+</body>
+</html>

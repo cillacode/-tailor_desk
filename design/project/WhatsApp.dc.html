@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Send invoice on WhatsApp</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.lb{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#3F3F4E}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:rgba(22,22,29,.45);font-family:Inter,system-ui,sans-serif;color:#16161D">
+<div style="position:absolute;left:0;right:0;top:0;height:120px;background:#EDEDF2;opacity:.5"></div>
+<section style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:10px 20px 24px;display:flex;flex-direction:column;gap:16px">
+<span style="align-self:center;width:40px;height:5px;border-radius:3px;background:#DCDCE5"></span>
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600">Send invoice</h1>
+<a href="Invoice.dc.html" aria-label="Close" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+</div>
+
+<label class="lb">To<input value="Amaka Obi · +234 803 412 7781" style="height:46px;border:1px solid #DCDCE5;border-radius:12px;padding:0 12px;font:inherit;font-size:15px;font-weight:500"></label>
+
+<div class="lb">Send as
+<div style="display:flex;background:#F1F1F5;border-radius:12px;padding:4px">
+<sc-for list="{{fmts}}" as="f" hint-placeholder-count="2">
+<button type="button" onClick="{{f.pick}}" style="flex:1;height:40px;border:0;border-radius:9px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:{{f.bg}};color:{{f.fg}};box-shadow:{{f.sh}}">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #E7E7EE;border-radius:14px">
+<div style="width:44px;height:52px;border-radius:8px;background:#F8ECEF;color:{{accent}};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">{{ext}}</div>
+<div style="flex:1"><p style="margin:0;font-size:14px;font-weight:600">{{file}}</p><p style="margin:2px 0 0;font-size:12px;color:#5E5E6E">{{fileNote}}</p></div>
+<a href="Invoice.dc.html" style="font-size:13px;font-weight:600;color:{{accent}}">Preview</a>
+</div>
+
+<label class="lb">Message
+<textarea rows="6" style="border:1px solid #DCDCE5;border-radius:12px;padding:12px;font:inherit;font-size:14px;line-height:1.45;resize:none">Hello Amaka, here is your invoice INV-0042 from Tolu Stitches for your Aso-ebi gown.
+
+Total: ₦95,000
+Paid: ₦50,000
+Balance: ₦45,000
+
+Fitting is on 10 Dec. Thank you!</textarea></label>
+
+<label style="display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px"><input type="checkbox" checked style="width:20px;height:20px;accent-color:{{accent}}">Add my bank details to the message</label>
+
+<button type="button" style="height:52px;border-radius:14px;border:0;background:#25D366;color:#073B1F;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:15px;font-weight:700"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2 2.2 4.2 5 5l1-1.3"/></svg>Open WhatsApp &amp; send</button>
+<p style="margin:-6px 0 0;font-size:12px;color:#5E5E6E;text-align:center">The order is marked "Invoice sent" once you send it.</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7B1832","options":["#7B1832","#0F766E","#4F46E5","#1D4ED8"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { fmt: 'PDF' }; }
+  renderVals() {
+    const fmt = this.state.fmt;
+    const fmts = ['PDF', 'Image'].map((label) => {
+      const on = label === fmt;
+      return { label, pick: () => this.setState({ fmt: label }), bg: on ? '#fff' : 'transparent', fg: on ? '#16161D' : '#5E5E6E', sh: on ? '0 1px 3px rgba(20,20,40,.12)' : 'none' };
+    });
+    const pdf = fmt === 'PDF';
+    return {
+      accent: this.props.accent ?? '#7B1832', fmts,
+      ext: pdf ? 'PDF' : 'JPG',
+      file: pdf ? 'INV-0042-Amaka-Obi.pdf' : 'INV-0042-Amaka-Obi.jpg',
+      fileNote: pdf ? '1 page · 84 KB · opens on any phone' : 'Shows straight in the chat'
+    };
+  }
+}
+</script>
+</body>
+</html>

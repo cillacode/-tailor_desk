@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard – laptop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.sl{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:#3F3F4E}
+.sl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card{background:#fff;border:1px solid #E7E7EE;border-radius:16px;padding:18px}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#5E5E6E;text-align:left;padding:10px 12px;border-bottom:1px solid #E7E7EE}
+td{font-size:14px;padding:12px;border-bottom:1px solid #F1F1F5;white-space:nowrap}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F7F7FA;font-family:Inter,system-ui,sans-serif;color:#16161D;display:flex;flex-wrap:wrap">
+
+<aside style="flex:1 1 220px;max-width:100%;background:#fff;border-right:1px solid #E7E7EE;padding:20px 14px;display:flex;flex-direction:column;gap:4px;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px 18px">
+<div style="width:36px;height:36px;border-radius:10px;background:{{accent}};color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px">TS</div>
+<span style="font-weight:700">Tolu Stitches</span>
+</div>
+<a href="DesktopDashboard.dc.html" class="sl" style="background:#F8ECEF;color:{{accent}};font-weight:600"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Clients.dc.html" class="sl"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.6 3.5 6"/></svg>Clients</a>
+<a href="Orders.dc.html" class="sl"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v2H9zM9 10h6M9 14h6M9 18h3"/></svg>Orders</a>
+<a href="Invoice.dc.html" class="sl"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Invoices</a>
+<a href="Settings.dc.html" class="sl"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;padding:28px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+<div><p style="margin:0;font-size:13px;color:#5E5E6E">Saturday, 5 December</p><h1 style="margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600">Good morning, Tolu</h1></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a href="Clients.dc.html" style="height:44px;padding:0 16px;border-radius:12px;border:1px solid #E7E7EE;background:#fff;display:flex;align-items:center;font-size:14px;font-weight:600">Add client</a>
+<a href="NewOrder.dc.html" style="height:44px;padding:0 18px;border-radius:12px;background:{{accent}};color:#fff;display:flex;align-items:center;font-size:14px;font-weight:600">+ New order</a>
+</div>
+</header>
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div class="card"><p style="margin:0;font-size:13px;color:#5E5E6E">{{k.l}}</p><p style="margin:6px 0 0;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;color:{{k.c}}">{{k.v}}</p><p style="margin:2px 0 0;font-size:12px;color:#5E5E6E">{{k.s}}</p></div>
+</sc-for>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div class="card" style="flex:2 1 480px;min-width:0;padding:6px 0 0">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px"><h2 style="margin:0;font-size:16px;font-weight:600">Active orders</h2><a href="Orders.dc.html" style="font-size:13px;font-weight:600;color:{{accent}}">View all</a></div>
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th>Client</th><th>Garment</th><th>Stage</th><th>Due</th><th style="text-align:right">Balance</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<tr><td style="font-weight:600">{{r.n}}</td><td>{{r.g}}</td><td><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#F8ECEF;color:#5A0F22">{{r.s}}</span></td><td style="color:{{r.dc}}">{{r.d}}</td><td style="text-align:right;font-weight:600">{{r.b}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card" style="flex:1 1 260px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Fittings this week</h2>
+<sc-for list="{{fits}}" as="f" hint-placeholder-count="3">
+<div style="display:flex;gap:12px;align-items:center">
+<div style="width:48px;text-align:center;border:1px solid #E7E7EE;border-radius:10px;padding:6px 0"><p style="margin:0;font-size:11px;color:#5E5E6E">{{f.dw}}</p><p style="margin:0;font-weight:700">{{f.dd}}</p></div>
+<div><p style="margin:0;font-size:14px;font-weight:600">{{f.n}}</p><p style="margin:2px 0 0;font-size:12px;color:#5E5E6E">{{f.t}}</p></div>
+</div>
+</sc-for>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7B1832","options":["#7B1832","#0F766E","#4F46E5","#1D4ED8"]},"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#7B1832';
+    const kpis = [
+      { l: 'Money owed to you', v: '₦185,000', s: '6 clients', c: accent },
+      { l: 'Received in December', v: '₦420,000', s: '18 invoices sent', c: '#16161D' },
+      { l: 'Orders in progress', v: '12', s: '5 due this week', c: '#16161D' },
+      { l: 'Ready to collect', v: '3', s: 'Send "order ready" message', c: '#16161D' }
+    ];
+    const rows = [
+      ['Amaka Obi', 'Aso-ebi gown', 'Fitting', '18 Dec', '₦45,000', 0],
+      ['Chidi Eze', 'Agbada set', 'Sewing', 'Tomorrow', '₦60,000', 0],
+      ['Ibrahim Musa', 'Kaftan', 'Sewing', 'Overdue 2 days', '₦35,000', 1],
+      ['Tunde Johnson', 'Corporate suit', 'Cutting', '22 Dec', '₦20,000', 0],
+      ['Funke Bello', '2 × Ankara skirts', 'Ready', '7 Dec', 'Paid', 0]
+    ].map(([n, g, s, d, b, late]) => ({ n, g, s, d, b, dc: late ? '#C2410C' : '#16161D' }));
+    const fits = [
+      { dw: 'MON', dd: '7', n: 'Ngozi Okafor', t: 'Wedding guest dress · 11:00' },
+      { dw: 'WED', dd: '9', n: 'Kemi Adeyemi', t: 'Bubu gown · 15:30' },
+      { dw: 'THU', dd: '10', n: 'Amaka Obi', t: 'Aso-ebi gown · 13:00' }
+    ];
+    return { accent, kpis, rows, fits };
+  }
+}
+</script>
+</body>
+</html>

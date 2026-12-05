@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orders</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.nv{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#5E5E6E;min-width:56px;padding-top:8px}
+.nv svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#F7F7FA;font-family:Inter,system-ui,sans-serif;color:#16161D">
+<div style="padding:20px 0 100px;display:flex;flex-direction:column;gap:14px">
+
+<header style="padding:0 20px;display:flex;align-items:center;justify-content:space-between">
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600">Orders</h1>
+<span style="font-size:13px;color:#5E5E6E">{{count}}</span>
+</header>
+
+<div style="display:flex;gap:8px;overflow-x:auto;padding:0 20px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+<button type="button" onClick="{{t.pick}}" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid {{t.bd}};background:{{t.bg}};color:{{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+
+<div style="padding:0 20px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{shown}}" as="o" hint-placeholder-count="5">
+<a href="Invoice.dc.html" style="background:#fff;border:1px solid #E7E7EE;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;gap:10px">
+<div>
+<p style="margin:0;font-size:15px;font-weight:600">{{o.item}}</p>
+<p style="margin:2px 0 0;font-size:12px;color:#5E5E6E">{{o.name}} · {{o.no}}</p>
+</div>
+<div style="text-align:right">
+<p style="margin:0;font-size:12px;font-weight:600;color:{{o.dueC}}">{{o.due}}</p>
+<p style="margin:2px 0 0;font-size:12px;color:#5E5E6E">{{o.bal}}</p>
+</div>
+</div>
+<div style="display:flex;gap:4px">
+<sc-for list="{{o.steps}}" as="s" hint-placeholder-count="6">
+<span style="flex:1;height:5px;border-radius:3px;background:{{s.c}}"></span>
+</sc-for>
+</div>
+<p style="margin:0;font-size:12px;font-weight:600;color:#3F3F4E">{{o.status}}</p>
+</a>
+</sc-for>
+</div>
+</div>
+
+<nav style="position:absolute;left:0;right:0;bottom:0;height:78px;background:#fff;border-top:1px solid #E7E7EE;display:flex;justify-content:space-around;align-items:flex-start">
+<a href="Main.dc.html" class="nv"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="Clients.dc.html" class="nv"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.6 3.5 6"/></svg>Clients</a>
+<a href="NewOrder.dc.html" aria-label="New order" style="width:52px;height:52px;margin-top:-16px;border-radius:16px;background:{{accent}};color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(30,30,60,.18)"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M12 5v14M5 12h14"/></svg></a>
+<a href="Orders.dc.html" class="nv" style="color:{{accent}}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v2H9zM9 10h6M9 14h6M9 18h3"/></svg>Orders</a>
+<a href="Settings.dc.html" class="nv"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7B1832","options":["#7B1832","#0F766E","#4F46E5","#1D4ED8"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'All' }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#7B1832';
+    const stages = ['Measured', 'Cutting', 'Sewing', 'Fitting', 'Ready', 'Collected'];
+    const all = [
+      ['Aso-ebi gown', 'Amaka Obi', 'INV-0042', 'Fitting', 'Due 18 Dec', '₦45,000 owed', false],
+      ['Agbada set', 'Chidi Eze', 'INV-0043', 'Sewing', 'Due tomorrow', '₦60,000 owed', false],
+      ['2 × Ankara skirts', 'Funke Bello', 'INV-0040', 'Ready', 'Due 7 Dec', 'Paid', false],
+      ['Kaftan', 'Ibrahim Musa', 'INV-0038', 'Sewing', 'Overdue 2 days', '₦35,000 owed', true],
+      ['Corporate suit', 'Tunde Johnson', 'INV-0044', 'Cutting', 'Due 22 Dec', '₦20,000 owed', false]
+    ].map(([item, name, no, status, due, bal, late]) => {
+      const at = stages.indexOf(status);
+      return {
+        item, name, no, status, due, bal,
+        dueC: late ? '#C2410C' : '#3F3F4E',
+        steps: stages.map((_, i) => ({ c: i <= at ? accent : '#E7E7EE' }))
+      };
+    });
+    const tab = this.state.tab;
+    const shown = tab === 'All' ? all : all.filter((o) => o.status === tab);
+    const tabs = ['All'].concat(stages).map((label) => {
+      const on = label === tab;
+      return { label, pick: () => this.setState({ tab: label }), bg: on ? accent : '#fff', fg: on ? '#fff' : '#3F3F4E', bd: on ? accent : '#E7E7EE' };
+    });
+    return { accent, tabs, shown, count: shown.length + (shown.length === 1 ? ' order' : ' orders') };
+  }
+}
+</script>
+</body>
+</html>

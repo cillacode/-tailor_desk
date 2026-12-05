@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", Inter, system-ui, sans-serif;
+
+  --color-accent: #7b1832;
+  --color-accent-strong: #5e1126;
+  --color-accent-soft: #f8ecef;
+  --color-accent-ink: #5a0f22;
+  --color-ink: #16161d;
+  --color-body: #3f3f4e;
+  --color-muted: #5e5e6e;
+  --color-line: #e7e7ee;
+  --color-line-soft: #efeff4;
+  --color-canvas: #f7f7fa;
+  --color-danger: #c2410c;
+  --color-danger-soft: #ffedd5;
+  --color-ok: #166534;
+  --color-ok-soft: #e8f6ee;
+  --color-warn-soft: #fff4e5;
+  --color-warn: #92400e;
+  --color-wa: #25d366;
+  --color-wa-ink: #073b1f;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.action-tile {
+  flex: 1;
+  height: 64px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+/* Keep fixed bottom bars above the iPhone home indicator */
+.safe-bottom {
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
