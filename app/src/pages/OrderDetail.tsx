@@ -8,7 +8,7 @@ import { STAGES, type Payment, type Stage } from '../lib/types'
 import { downloadFile, makeInvoiceFile, openWhatsAppText } from '../lib/share'
 import InvoiceSheet from '../components/InvoiceSheet'
 import { ActionBar, BackHeader, Button, ButtonLink, Card, ErrorNote, Field, Loading, MoneyInput, cx } from '../components/ui'
-import { ChatIcon, DownloadIcon, TrashIcon } from '../components/Icons'
+import { BackIcon, ChatIcon, DownloadIcon, SplitIcon, TrashIcon } from '../components/Icons'
 
 export default function OrderDetail() {
   const { id = '' } = useParams()
@@ -187,7 +187,7 @@ export default function OrderDetail() {
                 <select
                   value={payMethod}
                   onChange={(e) => setPayMethod(e.target.value as Payment['method'])}
-                  className="h-12 rounded-xl border border-[#DCDCE5] bg-white px-2 text-sm"
+                  className="h-12 rounded-xl border border-[#DCDCE5] bg-white px-2 text-base"
                 >
                   <option value="transfer">Transfer</option>
                   <option value="cash">Cash</option>
@@ -220,6 +220,20 @@ export default function OrderDetail() {
           )
         )}
       </Card>
+
+      <Link
+        to={`/orders/${id}/split`}
+        className="flex items-center gap-3 rounded-[18px] border border-line bg-white p-4 hover:bg-canvas"
+      >
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+          <SplitIcon width={20} height={20} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-semibold">Expense split</span>
+          <span className="block text-xs text-muted">Share this order’s {naira(t.total)} across rent, savings and more</span>
+        </span>
+        <BackIcon width={18} height={18} className="rotate-180 text-muted" />
+      </Link>
 
       <button
         type="button"

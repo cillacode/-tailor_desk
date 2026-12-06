@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
-import { HomeIcon, LogoutIcon, OrdersIcon, PlusIcon, SettingsIcon, UsersIcon } from './Icons'
+import { HomeIcon, LogoutIcon, OrdersIcon, PlusIcon, SettingsIcon, UsersIcon, WalletIcon } from './Icons'
 import { useAuth } from '../lib/auth'
 import { initials } from '../lib/format'
 import { cx } from './ui'
@@ -8,6 +8,7 @@ const links = [
   { to: '/', label: 'Home', icon: HomeIcon, end: true },
   { to: '/clients', label: 'Clients', icon: UsersIcon },
   { to: '/orders', label: 'Orders', icon: OrdersIcon },
+  { to: '/expenses', label: 'Expenses', icon: WalletIcon },
   { to: '/settings', label: 'Settings', icon: SettingsIcon },
 ]
 
@@ -89,7 +90,7 @@ export default function Layout({ bottomNav = true }: { bottomNav?: boolean }) {
           >
             <PlusIcon width={26} height={26} />
           </Link>
-          {links.slice(2).map((l) => (
+          {links.slice(2, 4).map((l) => (
             <BottomLink key={l.to} {...l} />
           ))}
         </nav>

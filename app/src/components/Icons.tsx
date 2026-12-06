@@ -84,3 +84,16 @@ export const TrashIcon = (p: P) => (
 export const LogoutIcon = (p: P) => (
   <Base {...p}><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" /></Base>
 )
+export const WalletIcon = (p: P) => (
+  <Base {...p}>
+    <path d="M4 7a2 2 0 0 1 2-2h11v4" />
+    <path d="M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z" />
+    <circle cx="16" cy="14.5" r="1.2" />
+  </Base>
+)
+export const SplitIcon = (p: P) => (
+  <Base {...p}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 3.5V12l6 6" />
+  </Base>
+)

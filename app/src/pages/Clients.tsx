@@ -59,7 +59,7 @@ export default function Clients() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search by name or phone"
           aria-label="Search clients"
-          className="flex-1 border-0 bg-transparent text-[15px] outline-none"
+          className="flex-1 border-0 bg-transparent text-base outline-none"
         />
       </label>
 

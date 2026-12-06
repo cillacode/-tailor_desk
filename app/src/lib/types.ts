@@ -24,6 +24,8 @@ export interface Shop {
   send_as: 'pdf' | 'image'
   wa_template: string
   ready_template: string
+  /** Missing when the database hasn't been upgraded yet (see supabase/migrations). */
+  onboarded_at?: string | null
 }
 
 export interface Client {
@@ -100,3 +102,28 @@ export const MEASUREMENT_FIELDS: Record<'female' | 'male', string[]> = {
 }
 
 export const DEFAULT_COST_LINES = ['Sewing', 'Fabric', 'Lining', 'Accessories']
+
+export interface ExpenseCategory {
+  id: string
+  name: string
+  default_percent: number
+  position: number
+}
+
+export interface OrderAllocation {
+  id?: string
+  order_id: string
+  category_id: string | null
+  name: string
+  percent: number
+  position: number
+}
+
+/** Starting split offered to new shops (they can change it). */
+export const SUGGESTED_CATEGORIES: { name: string; default_percent: number }[] = [
+  { name: 'Electricity', default_percent: 5 },
+  { name: 'Personal savings', default_percent: 10 },
+  { name: 'Weaving', default_percent: 5 },
+  { name: 'Fabric & sourcing', default_percent: 20 },
+  { name: 'Rent & bills', default_percent: 50 },
+]

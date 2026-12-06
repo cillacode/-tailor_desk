@@ -42,7 +42,7 @@ export default function Orders() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search client, style or invoice no."
           aria-label="Search orders"
-          className="flex-1 border-0 bg-transparent text-[15px] outline-none"
+          className="flex-1 border-0 bg-transparent text-base outline-none"
         />
       </label>
 

@@ -5,6 +5,7 @@ import { useAuth } from './lib/auth'
 import { isConfigured } from './lib/supabase'
 import Login from './pages/Login'
 import Setup from './pages/Setup'
+import Welcome, { needsWelcome } from './pages/Welcome'
 import Dashboard from './pages/Dashboard'
 import Clients from './pages/Clients'
 import ClientForm from './pages/ClientForm'
@@ -15,13 +16,18 @@ import Orders from './pages/Orders'
 import OrderDetail from './pages/OrderDetail'
 import SendInvoice from './pages/SendInvoice'
 import Settings from './pages/Settings'
+import Expenses from './pages/Expenses'
+import ExpenseCategories from './pages/ExpenseCategories'
+import OrderSplit from './pages/OrderSplit'
 
 export default function App() {
-  const { session, loading } = useAuth()
+  const { session, loading, shop } = useAuth()
 
   if (!isConfigured) return <Setup />
   if (loading) return <Loading />
   if (!session) return <Login />
+  if (!shop) return <Loading />
+  if (needsWelcome(shop)) return <Welcome />
 
   return (
     <Routes>
@@ -29,6 +35,7 @@ export default function App() {
         <Route index element={<Dashboard />} />
         <Route path="clients" element={<Clients />} />
         <Route path="orders" element={<Orders />} />
+        <Route path="expenses" element={<Expenses />} />
         <Route path="settings" element={<Settings />} />
       </Route>
       <Route element={<Layout bottomNav={false} />}>
@@ -40,6 +47,8 @@ export default function App() {
         <Route path="orders/:id" element={<OrderDetail />} />
         <Route path="orders/:id/edit" element={<OrderForm />} />
         <Route path="orders/:id/send" element={<SendInvoice />} />
+        <Route path="orders/:id/split" element={<OrderSplit />} />
+        <Route path="expenses/categories" element={<ExpenseCategories />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

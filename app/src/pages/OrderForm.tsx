@@ -272,7 +272,7 @@ export default function OrderForm() {
               placeholder="Cost name"
               value={l.label}
               onChange={(e) => setLine(l.key, { label: e.target.value })}
-              className="h-12 min-w-0 flex-1 rounded-xl border border-transparent px-1 text-sm font-medium outline-none hover:border-line focus:border-accent focus:px-3"
+              className="h-12 min-w-0 flex-1 rounded-xl border border-transparent px-1 text-base font-medium outline-none hover:border-line focus:border-accent focus:px-3"
             />
             <MoneyInput
               label={`${l.label || 'Cost'} amount`}
@@ -313,7 +313,7 @@ export default function OrderForm() {
                   aria-label="Deposit method"
                   value={depositMethod}
                   onChange={(e) => setDepositMethod(e.target.value as typeof depositMethod)}
-                  className="h-12 w-28 shrink-0 rounded-xl border border-[#DCDCE5] bg-white px-2 text-sm"
+                  className="h-12 w-28 shrink-0 rounded-xl border border-[#DCDCE5] bg-white px-2 text-base"
                 >
                   <option value="transfer">Transfer</option>
                   <option value="cash">Cash</option>

@@ -64,7 +64,7 @@ export function ButtonLink({
 }
 
 const fieldBase =
-  'h-12 rounded-xl border border-[#DCDCE5] bg-white px-3 text-[15px] font-medium text-ink outline-none placeholder:text-[#76768A] focus:border-accent focus:ring-2 focus:ring-accent/20'
+  'h-12 rounded-xl border border-[#DCDCE5] bg-white px-3 text-base font-medium text-ink outline-none placeholder:text-[#76768A] focus:border-accent focus:ring-2 focus:ring-accent/20'
 const fieldCls = fieldBase + ' w-full'
 
 export function Field({
