@@ -25,14 +25,14 @@ create policy "owner can change" on public.app_config for update to authenticate
   using (public.is_app_admin()) with check (public.is_app_admin());
 
 -- 3. Tailors cannot give themselves Pro. New shops start with a free trial.
+--    The owner (Owner view) and the Supabase SQL Editor (no signed-in user) can change it.
 create or replace function public.protect_pro_until()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if tg_op = 'INSERT' then
-    if not public.is_app_admin() then
-      new.pro_until := now() + make_interval(days => (select trial_days from public.app_config where id = 1));
-    end if;
-  elsif new.pro_until is distinct from old.pro_until and not public.is_app_admin() then
+    new.pro_until := now() + make_interval(days => (select trial_days from public.app_config where id = 1));
+  elsif new.pro_until is distinct from old.pro_until
+        and auth.uid() is not null and not public.is_app_admin() then
     new.pro_until := old.pro_until;
   end if;
   return new;
