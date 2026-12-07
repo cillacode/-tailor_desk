@@ -3,11 +3,14 @@ import type { Session } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 import type { Shop } from './types'
 import { setShopRegion } from './country'
+import { fetchAppConfig, type AppConfig } from './plan'
 
 interface AuthState {
   session: Session | null
   loading: boolean
   shop: Shop | null
+  /** Billing settings; null = billing off / not set up. */
+  config: AppConfig | null
   refreshShop: () => Promise<void>
   signOut: () => Promise<void>
 }
@@ -17,13 +20,16 @@ const Ctx = createContext<AuthState | null>(null)
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [shop, setShop] = useState<Shop | null>(null)
+  const [config, setConfig] = useState<AppConfig | null>(null)
   const [loading, setLoading] = useState(true)
 
   async function loadShop(s: Session | null) {
     if (!s) {
       setShop(null)
+      setConfig(null)
       return
     }
+    const configP = fetchAppConfig()
     let { data } = await supabase.from('shops').select('*').maybeSingle()
     if (!data) {
       // First sign-in: create the shop profile with defaults
@@ -35,6 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const loaded = (data as Shop) ?? null
     // Money format and WhatsApp numbers follow the shop's country
     setShopRegion(loaded?.country, loaded?.currency)
+    setConfig(await configP)
     setShop(loaded)
   }
 
@@ -56,6 +63,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session,
     loading,
     shop,
+    config,
     refreshShop: () => loadShop(session),
     signOut: async () => {
       await supabase.auth.signOut()

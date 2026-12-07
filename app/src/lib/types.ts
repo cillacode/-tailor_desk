@@ -30,6 +30,8 @@ export interface Shop {
   country?: string
   /** ISO currency code, e.g. NGN. */
   currency?: string
+  /** Pro until this date (trial or paid). Missing until migration 005 is run. */
+  pro_until?: string | null
 }
 
 export interface Client {

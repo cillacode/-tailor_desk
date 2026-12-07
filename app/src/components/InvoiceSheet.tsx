@@ -1,6 +1,7 @@
 import { forwardRef } from 'react'
 import { fmtDate, initials, invoiceNo, money, orderTotals, paymentStatus } from '../lib/format'
 import type { Order, Shop } from '../lib/types'
+import { usePlan } from '../lib/plan'
 
 const methodLabel = { transfer: 'transfer', cash: 'cash', pos: 'POS' } as const
 
@@ -13,6 +14,7 @@ const InvoiceSheet = forwardRef<HTMLDivElement, { order: Order; shop: Shop | nul
     const t = orderTotals(order)
     const status = paymentStatus(t.total, t.paid)
     const c = order.client
+    const { isPro } = usePlan()
     const hasBank = Boolean(shop?.bank_name || shop?.account_number)
 
     return (
@@ -114,6 +116,9 @@ const InvoiceSheet = forwardRef<HTMLDivElement, { order: Order; shop: Shop | nul
             {order.notes && <p className="m-0 mt-1.5 text-xs text-body">{order.notes}</p>}
             {shop?.footer_note && <p className="m-0 mt-1 text-xs text-muted">{shop.footer_note}</p>}
           </div>
+        )}
+        {!isPro && (
+          <p className="m-0 mt-3 text-center text-[10px] text-muted">Sent with Tailor Desk · tailorsdesk.netlify.app</p>
         )}
       </div>
     )

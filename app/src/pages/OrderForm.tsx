@@ -5,6 +5,8 @@ import { useAuth } from '../lib/auth'
 import { fetchClients, fetchOrder } from '../lib/data'
 import { money, toAmount, todayISO } from '../lib/format'
 import { currencySymbol } from '../lib/country'
+import { countActiveOrders, isFreeLimitError, usePlan } from '../lib/plan'
+import { UpgradeCard } from '../components/Plan'
 import { DEFAULT_COST_LINES, type Client, type PricePreset } from '../lib/types'
 import {
   ActionBar,
@@ -58,6 +60,14 @@ export default function OrderForm() {
   const [error, setError] = useState<string | null>(null)
   const [ready, setReady] = useState(!id)
   const [paid, setPaid] = useState(0)
+  const plan = usePlan()
+  const [limitReached, setLimitReached] = useState(false)
+
+  // Free plan: stop before the tailor fills in a whole order that can't be saved
+  useEffect(() => {
+    if (id || plan.isPro) return
+    countActiveOrders().then((n) => setLimitReached(n >= plan.limit))
+  }, [id, plan.isPro, plan.limit])
 
   useEffect(() => {
     fetchClients().then(setClients).catch((e) => setError(e.message))
@@ -162,10 +172,26 @@ export default function OrderForm() {
       }
       nav(`/orders/${orderId}`, { replace: true })
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
+      const msg = err instanceof Error ? err.message : (err as { message?: string })?.message ?? String(err)
+      if (isFreeLimitError(msg)) setLimitReached(true)
+      else setError(msg)
       setBusy(false)
     }
   }
+
+  if (limitReached && !id)
+    return (
+      <div className="mx-auto flex max-w-3xl flex-col gap-4">
+        <BackHeader title="New order" />
+        <UpgradeCard
+          title={`You have ${plan.limit} unfinished orders`}
+          reason={`The free plan holds ${plan.limit} orders at a time. Mark finished ones as Collected to free a space, or upgrade for unlimited orders.`}
+        />
+        <Link to="/orders" className="self-center py-2 text-sm font-semibold text-accent">
+          Go to my orders
+        </Link>
+      </div>
+    )
 
   if (!ready || !clients) return error ? <ErrorNote message={error} /> : <Loading />
 

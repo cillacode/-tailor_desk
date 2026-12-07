@@ -1,10 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { supabase, uploadFile } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
-import { money, toAmount } from '../lib/format'
+import { fmtDate, money, toAmount } from '../lib/format'
 import { COUNTRIES, CURRENCIES, countryOf, currencySymbol } from '../lib/country'
 import { useIsAppAdmin } from '../lib/admin'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { usePlan } from '../lib/plan'
+import { PlanBadge, UpgradeCard } from '../components/Plan'
 import type { PricePreset, Shop } from '../lib/types'
 import { Button, Card, ErrorNote, Field, MoneyInput, PageTitle, Segmented, SelectField, TextArea } from '../components/ui'
 import { ShopBadge } from '../components/Layout'
@@ -23,6 +25,13 @@ export default function Settings() {
   const [newPassword, setNewPassword] = useState('')
   const [pwNote, setPwNote] = useState<string | null>(null)
   const isAdmin = useIsAppAdmin()
+  const plan = usePlan()
+  const { hash } = useLocation()
+  const ready = Boolean(form)
+
+  useEffect(() => {
+    if (ready && hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' })
+  }, [ready, hash])
 
   useEffect(() => {
     if (shop) {
@@ -91,6 +100,30 @@ export default function Settings() {
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <PageTitle>Settings</PageTitle>
       {error && <ErrorNote message={error} />}
+
+      {plan.billingOn && (
+        <div id="plan" className="flex scroll-mt-4 flex-col gap-2">
+          <p className="m-0 px-1 text-xs font-semibold uppercase tracking-wider text-muted">Plan</p>
+          <Card className="flex items-center justify-between gap-3 p-4">
+            <div>
+              <p className="m-0 flex items-center gap-2 text-[15px] font-semibold">
+                {plan.proActive ? 'Tailor Desk Pro' : 'Free plan'} <PlanBadge />
+              </p>
+              <p className="m-0 mt-0.5 text-sm text-muted">
+                {plan.proActive
+                  ? `Until ${fmtDate(plan.proUntil!.toISOString())} · ${plan.daysLeft} day${plan.daysLeft === 1 ? '' : 's'} left`
+                  : `Up to ${plan.limit} unfinished orders. No Expenses.`}
+              </p>
+            </div>
+          </Card>
+          {(!plan.proActive || plan.daysLeft <= 7) && (
+            <UpgradeCard
+              title={plan.proActive ? 'Renew Pro' : 'Upgrade to Pro'}
+              reason={plan.proActive ? 'Renew before it ends to keep unlimited orders and Expenses.' : 'Grow without limits.'}
+            />
+          )}
+        </div>
+      )}
 
       <Section title="Shop">
         <div className="flex items-center gap-3.5">

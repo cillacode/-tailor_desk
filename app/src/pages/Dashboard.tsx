@@ -4,6 +4,7 @@ import { fetchOrders, useLoad } from '../lib/data'
 import { daysUntil, dueLabel, fmtDate, isOverdue, money, orderTotals, todayISO } from '../lib/format'
 import { Avatar, ButtonLink, Card, Empty, ErrorNote, Loading, StageChip } from '../components/ui'
 import { ShopBadge } from '../components/Layout'
+import { PlanBanner } from '../components/Plan'
 
 function greeting() {
   const h = new Date().getHours()
@@ -69,6 +70,7 @@ export default function Dashboard() {
       </header>
 
       {error && <ErrorNote message={error} onRetry={reload} />}
+      {orders && <PlanBanner activeOrders={list.filter((o) => o.status !== 'collected').length} />}
       {loading && !orders ? (
         <Loading />
       ) : (

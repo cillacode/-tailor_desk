@@ -10,6 +10,8 @@ export interface AdminShop {
   signed_up_at: string
   last_sign_in_at: string | null
   onboarded_at: string | null
+  /** Missing until migration 005 is run. */
+  pro_until?: string | null
   clients: number
   orders: number
   orders_30d: number
@@ -23,6 +25,15 @@ export function useIsAppAdmin() {
     supabase.rpc('is_app_admin').then(({ data }) => setIsAdmin(data === true))
   }, [])
   return isAdmin
+}
+
+/** Give or take away Pro for one shop. Null ends Pro now. */
+export async function setShopProUntil(ownerId: string, until: Date | null) {
+  const { error } = await supabase.rpc('admin_set_pro_until', {
+    shop_owner: ownerId,
+    until: until ? until.toISOString() : null,
+  })
+  if (error) throw new Error(error.message)
 }
 
 export async function fetchAdminShops() {

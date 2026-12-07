@@ -20,6 +20,7 @@ import Expenses from './pages/Expenses'
 import ExpenseCategories from './pages/ExpenseCategories'
 import OrderSplit from './pages/OrderSplit'
 import Admin from './pages/Admin'
+import { ProGate } from './components/Plan'
 
 export default function App() {
   const { session, loading, shop } = useAuth()
@@ -36,7 +37,7 @@ export default function App() {
         <Route index element={<Dashboard />} />
         <Route path="clients" element={<Clients />} />
         <Route path="orders" element={<Orders />} />
-        <Route path="expenses" element={<Expenses />} />
+        <Route path="expenses" element={<ProGate page="Expenses"><Expenses /></ProGate>} />
         <Route path="settings" element={<Settings />} />
       </Route>
       <Route element={<Layout bottomNav={false} />}>
@@ -48,8 +49,8 @@ export default function App() {
         <Route path="orders/:id" element={<OrderDetail />} />
         <Route path="orders/:id/edit" element={<OrderForm />} />
         <Route path="orders/:id/send" element={<SendInvoice />} />
-        <Route path="orders/:id/split" element={<OrderSplit />} />
-        <Route path="expenses/categories" element={<ExpenseCategories />} />
+        <Route path="orders/:id/split" element={<ProGate page="Expense split"><OrderSplit /></ProGate>} />
+        <Route path="expenses/categories" element={<ProGate page="Your expense split"><ExpenseCategories /></ProGate>} />
         <Route path="admin" element={<Admin />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

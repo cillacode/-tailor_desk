@@ -3,6 +3,7 @@ import { HomeIcon, LogoutIcon, OrdersIcon, PlusIcon, SettingsIcon, UsersIcon, Wa
 import { useAuth } from '../lib/auth'
 import { initials } from '../lib/format'
 import { cx } from './ui'
+import { PlanBadge } from './Plan'
 
 const links = [
   { to: '/', label: 'Home', icon: HomeIcon, end: true },
@@ -39,6 +40,7 @@ export default function Layout({ bottomNav = true }: { bottomNav?: boolean }) {
         <div className="flex items-center gap-2.5 px-2 pb-5">
           <ShopBadge />
           <span className="truncate font-bold">{shop?.name ?? 'Tailor Desk'}</span>
+          <PlanBadge className="shrink-0" />
         </div>
         <Link
           to="/orders/new"
