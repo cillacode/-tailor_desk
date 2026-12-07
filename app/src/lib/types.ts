@@ -26,6 +26,10 @@ export interface Shop {
   ready_template: string
   /** Missing when the database hasn't been upgraded yet (see supabase/migrations). */
   onboarded_at?: string | null
+  /** ISO country code, e.g. NG. Missing until migration 004 is run. */
+  country?: string
+  /** ISO currency code, e.g. NGN. */
+  currency?: string
 }
 
 export interface Client {

@@ -3,7 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { fetchOrder, useLoad } from '../lib/data'
-import { fillTemplate, fmtDate, invoiceNo, naira, orderTotals, toAmount, todayISO } from '../lib/format'
+import { fillTemplate, fmtDate, invoiceNo, money, orderTotals, toAmount, todayISO } from '../lib/format'
+import { currencySymbol } from '../lib/country'
 import { STAGES, type Payment, type Stage } from '../lib/types'
 import { downloadFile, makeInvoiceFile, openWhatsAppText } from '../lib/share'
 import InvoiceSheet from '../components/InvoiceSheet'
@@ -55,7 +56,7 @@ export default function OrderDetail() {
   }
 
   async function removePayment(p: Payment) {
-    if (!window.confirm(`Remove the ${naira(p.amount)} payment from ${fmtDate(p.paid_at)}?`)) return
+    if (!window.confirm(`Remove the ${money(p.amount)} payment from ${fmtDate(p.paid_at)}?`)) return
     const { error } = await supabase.from('payments').delete().eq('id', p.id)
     if (error) setActionError(error.message)
     else reload()
@@ -86,7 +87,7 @@ export default function OrderDetail() {
       client: order.client.name.split(' ')[0],
       style: order.style,
       shop: shop?.name ?? '',
-      balance: naira(t.balance),
+      balance: money(t.balance),
       invoice: no,
     })
     openWhatsAppText(order.client.phone, text)
@@ -154,7 +155,7 @@ export default function OrderDetail() {
         <div className="flex items-center justify-between">
           <h2 className="m-0 text-[15px] font-semibold">Payments</h2>
           <span className="text-[13px] text-muted">
-            {naira(t.paid)} of {naira(t.total)}
+            {money(t.paid)} of {money(t.total)}
           </span>
         </div>
         {(order.payments ?? []).map((p) => (
@@ -163,7 +164,7 @@ export default function OrderDetail() {
               {fmtDate(p.paid_at)} · <span className="text-muted">{p.method === 'pos' ? 'POS' : p.method}</span>
             </span>
             <span className="flex items-center gap-2 font-semibold">
-              {naira(p.amount)}
+              {money(p.amount)}
               <button
                 type="button"
                 aria-label="Remove payment"
@@ -178,7 +179,7 @@ export default function OrderDetail() {
         {payOpen ? (
           <form onSubmit={addPayment} className="mt-1 flex flex-col gap-2.5 rounded-xl bg-canvas p-3">
             <div className="flex items-center gap-2">
-              <span className="flex-1 text-sm font-medium">Amount (₦)</span>
+              <span className="flex-1 text-sm font-medium">Amount ({currencySymbol()})</span>
               <MoneyInput label="Payment amount" value={payAmount} onChange={setPayAmount} className="w-36" />
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -230,7 +231,7 @@ export default function OrderDetail() {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[15px] font-semibold">Expense split</span>
-          <span className="block text-xs text-muted">Share this order’s {naira(t.total)} across rent, savings and more</span>
+          <span className="block text-xs text-muted">Share this order’s {money(t.total)} across rent, savings and more</span>
         </span>
         <BackIcon width={18} height={18} className="rotate-180 text-muted" />
       </Link>

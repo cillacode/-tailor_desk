@@ -1,7 +1,8 @@
 import type { Order, Shop } from './types'
+import { formatMoney, shopDialCode } from './country'
 
-export const naira = (n: number) =>
-  '₦' + Math.round(Number(n) || 0).toLocaleString('en-NG')
+/** Amount in the shop's currency, e.g. ₦55,000 or GH₵550. */
+export const money = (n: number) => formatMoney(n)
 
 /** Parse "55,000" / "₦55000" style input into a number. */
 export const toAmount = (v: string | number) =>
@@ -66,11 +67,19 @@ export function orderTotals(o: Order) {
 export const invoiceNo = (shop: Pick<Shop, 'invoice_prefix'> | null, n: number) =>
   (shop?.invoice_prefix ?? 'INV-') + String(n).padStart(4, '0')
 
-/** Nigerian numbers → international digits for WhatsApp (0803… → 234803…). */
-export function waPhone(phone: string) {
-  let d = phone.replace(/\D/g, '')
-  if (d.startsWith('0') && d.length === 11) d = '234' + d.slice(1)
-  return d
+/**
+ * Local numbers → international digits for WhatsApp, using the shop's country.
+ * Nigeria: 0803… → 234803…; Ghana: 024… → 23324…; "+44 7…" stays as typed.
+ */
+export function waPhone(phone: string, dial = shopDialCode()) {
+  const t = phone.trim()
+  let d = t.replace(/\D/g, '')
+  if (!d) return d
+  if (t.startsWith('+')) return d
+  if (d.startsWith('00')) return d.slice(2)
+  if (d.startsWith('0')) return dial + d.replace(/^0+/, '')
+  if (d.startsWith(dial) && d.length > 10) return d
+  return dial + d
 }
 
 export function fillTemplate(tpl: string, vars: Record<string, string>) {

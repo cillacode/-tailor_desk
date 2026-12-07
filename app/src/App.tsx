@@ -19,6 +19,7 @@ import Settings from './pages/Settings'
 import Expenses from './pages/Expenses'
 import ExpenseCategories from './pages/ExpenseCategories'
 import OrderSplit from './pages/OrderSplit'
+import Admin from './pages/Admin'
 
 export default function App() {
   const { session, loading, shop } = useAuth()
@@ -49,6 +50,7 @@ export default function App() {
         <Route path="orders/:id/send" element={<SendInvoice />} />
         <Route path="orders/:id/split" element={<OrderSplit />} />
         <Route path="expenses/categories" element={<ExpenseCategories />} />
+        <Route path="admin" element={<Admin />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

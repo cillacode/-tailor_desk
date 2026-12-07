@@ -39,7 +39,7 @@ export async function saveAllocations(orderId: string, lines: Omit<OrderAllocati
   }
 }
 
-/** Amount for a share of a total, rounded to whole naira. */
+/** Amount for a share of a total, rounded to whole units. */
 export const shareOf = (total: number, percent: number) => Math.round((total * percent) / 100)
 
 /** Show 12.5 as "12.5", 10 as "10". */

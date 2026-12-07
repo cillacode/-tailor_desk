@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { fetchOrders, useLoad } from '../lib/data'
-import { daysUntil, dueLabel, fmtDate, isOverdue, naira, orderTotals, todayISO } from '../lib/format'
+import { daysUntil, dueLabel, fmtDate, isOverdue, money, orderTotals, todayISO } from '../lib/format'
 import { Avatar, ButtonLink, Card, Empty, ErrorNote, Loading, StageChip } from '../components/ui'
 import { ShopBadge } from '../components/Layout'
 
@@ -77,7 +77,7 @@ export default function Dashboard() {
             <section className="flex flex-col gap-3.5 rounded-[20px] bg-accent p-5 text-white">
               <div>
                 <p className="m-0 text-[13px] opacity-85">Money owed to you</p>
-                <p className="m-0 mt-1 font-display text-[34px] font-semibold">{naira(owed)}</p>
+                <p className="m-0 mt-1 font-display text-[34px] font-semibold">{money(owed)}</p>
                 <p className="m-0 mt-0.5 text-[13px] opacity-85">
                   Balance from {owingClients} client{owingClients === 1 ? '' : 's'}
                 </p>
@@ -85,7 +85,7 @@ export default function Dashboard() {
               <div className="flex gap-2.5">
                 <div className="flex-1 rounded-xl bg-white/15 px-3 py-2.5">
                   <p className="m-0 text-xs opacity-85">Received this month</p>
-                  <p className="m-0 mt-0.5 font-semibold">{naira(received)}</p>
+                  <p className="m-0 mt-0.5 font-semibold">{money(received)}</p>
                 </div>
                 <div className="flex-1 rounded-xl bg-white/15 px-3 py-2.5">
                   <p className="m-0 text-xs opacity-85">Invoices sent</p>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { fetchOrders, useLoad } from '../lib/data'
 import { useAuth } from '../lib/auth'
-import { dueLabel, invoiceNo, isOverdue, naira, orderTotals } from '../lib/format'
+import { dueLabel, invoiceNo, isOverdue, money, orderTotals } from '../lib/format'
 import { STAGES, type Stage } from '../lib/types'
 import { ButtonLink, Empty, ErrorNote, Loading, PageTitle, Pills, StageBar } from '../components/ui'
 import { SearchIcon } from '../components/Icons'
@@ -84,7 +84,7 @@ export default function Orders() {
                   <div className="shrink-0 text-right">
                     <p className={`m-0 text-xs font-semibold ${late ? 'text-danger' : 'text-body'}`}>{dueLabel(o)}</p>
                     <p className="m-0 mt-0.5 text-xs text-muted">
-                      {t.balance > 0 ? `${naira(t.balance)} owed` : t.total > 0 ? 'Paid' : 'No costs yet'}
+                      {t.balance > 0 ? `${money(t.balance)} owed` : t.total > 0 ? 'Paid' : 'No costs yet'}
                     </p>
                   </div>
                 </div>

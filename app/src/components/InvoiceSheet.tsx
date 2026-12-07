@@ -1,5 +1,5 @@
 import { forwardRef } from 'react'
-import { fmtDate, initials, invoiceNo, naira, orderTotals, paymentStatus } from '../lib/format'
+import { fmtDate, initials, invoiceNo, money, orderTotals, paymentStatus } from '../lib/format'
 import type { Order, Shop } from '../lib/types'
 
 const methodLabel = { transfer: 'transfer', cash: 'cash', pos: 'POS' } as const
@@ -73,31 +73,31 @@ const InvoiceSheet = forwardRef<HTMLDivElement, { order: Order; shop: Shop | nul
           {(order.order_items ?? []).map((i) => (
             <div key={i.id ?? i.label} className="flex justify-between border-b border-[#F1F1F5] py-1.5 text-[13px]">
               <span>{i.label}</span>
-              <span className="font-medium">{naira(i.amount)}</span>
+              <span className="font-medium">{money(i.amount)}</span>
             </div>
           ))}
           {(order.order_items ?? []).length === 0 && <p className="m-0 py-2 text-[13px] text-muted">No costs added yet.</p>}
         </div>
 
         <div className="text-[13px]">
-          <Row label="Subtotal" value={naira(t.subtotal)} />
-          {t.discount > 0 && <Row label="Discount" value={`− ${naira(t.discount)}`} />}
+          <Row label="Subtotal" value={money(t.subtotal)} />
+          {t.discount > 0 && <Row label="Discount" value={`− ${money(t.discount)}`} />}
           <div className="flex justify-between pt-1.5 text-sm font-bold">
             <span>Total</span>
-            <span>{naira(t.total)}</span>
+            <span>{money(t.total)}</span>
           </div>
           {(order.payments ?? []).map((p) => (
             <Row
               key={p.id}
               label={`Paid · ${fmtDate(p.paid_at, false)} (${methodLabel[p.method]})`}
-              value={`− ${naira(p.amount)}`}
+              value={`− ${money(p.amount)}`}
             />
           ))}
         </div>
 
         <div className="flex items-center justify-between rounded-xl bg-accent-soft px-3.5 py-3">
           <span className="text-[13px] font-semibold text-accent-ink">Balance due</span>
-          <span className="font-display text-2xl font-bold text-accent-ink">{naira(t.balance)}</span>
+          <span className="font-display text-2xl font-bold text-accent-ink">{money(t.balance)}</span>
         </div>
 
         {(hasBank || order.notes || shop?.footer_note) && (

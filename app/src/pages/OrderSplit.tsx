@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { fetchOrder } from '../lib/data'
 import { ExpensesNotSetUp, fetchAllocations, fetchCategories, pct, saveAllocations, shareOf } from '../lib/expenses'
-import { naira, orderTotals } from '../lib/format'
+import { money, orderTotals } from '../lib/format'
+import { currencySymbol, formatNumber } from '../lib/country'
 import type { ExpenseCategory, Order, OrderAllocation } from '../lib/types'
 import { ActionBar, BackHeader, Button, Card, ErrorNote, Loading, cx } from '../components/ui'
 import { CloseIcon } from '../components/Icons'
@@ -127,14 +128,14 @@ export default function OrderSplit() {
         <p className="m-0 text-sm text-muted">
           {order.client?.name} · {order.style}
         </p>
-        <p className="m-0 font-display text-[30px] font-semibold">{naira(total)}</p>
+        <p className="m-0 font-display text-[30px] font-semibold">{money(total)}</p>
         <p className="m-0 text-sm">
           <span className="text-muted">Paid so far </span>
-          <span className="font-semibold">{naira(t.paid)}</span>
+          <span className="font-semibold">{money(t.paid)}</span>
           {t.balance > 0 && (
             <>
               <span className="text-muted"> · balance </span>
-              <span className="font-semibold text-danger">{naira(t.balance)}</span>
+              <span className="font-semibold text-danger">{money(t.balance)}</span>
             </>
           )}
         </p>
@@ -198,14 +199,14 @@ export default function OrderSplit() {
                 </div>
                 <span className="text-sm text-muted" aria-hidden="true">=</span>
                 <div className="relative min-w-0 flex-1">
-                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted">₦</span>
+                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted">{currencySymbol()}</span>
                   <input
-                    aria-label={`${l.name || 'Category'} amount in naira`}
+                    aria-label={`${l.name || 'Category'} amount`}
                     inputMode="numeric"
                     placeholder="0"
-                    value={l.amountText ? Number(l.amountText).toLocaleString('en-NG') : ''}
+                    value={l.amountText ? formatNumber(Number(l.amountText)) : ''}
                     onChange={(e) => onAmount(l, e.target.value)}
-                    className="h-12 w-full rounded-xl border border-[#DCDCE5] bg-white pl-7 pr-3 text-right text-base font-medium outline-none focus:border-accent"
+                    className="h-12 w-full rounded-xl border border-[#DCDCE5] bg-white pl-12 pr-3 text-right text-base font-medium outline-none focus:border-accent"
                   />
                 </div>
               </div>
@@ -215,7 +216,7 @@ export default function OrderSplit() {
                   onClick={() => giveRest(l)}
                   className="self-start text-[13px] font-semibold text-accent"
                 >
-                  + Put the remaining {naira(left)} here
+                  + Put the remaining {money(left)} here
                 </button>
               )}
             </div>
@@ -251,13 +252,13 @@ export default function OrderSplit() {
             <div>
               <p className="m-0 text-xs text-muted">Allocated</p>
               <p className="m-0 text-[15px] font-semibold">
-                {naira(allocated)} · {pct(allocatedPct)}%
+                {money(allocated)} · {pct(allocatedPct)}%
               </p>
             </div>
             <div className="text-right" aria-live="polite">
               <p className="m-0 text-xs text-muted">{over ? 'Over by' : 'Left to allocate'}</p>
               <p className={cx('m-0 font-display text-2xl font-semibold', over ? 'text-danger' : 'text-accent')}>
-                {naira(Math.abs(left))} · {pct(Math.abs(leftPct))}%
+                {money(Math.abs(left))} · {pct(Math.abs(leftPct))}%
               </p>
             </div>
           </div>

@@ -115,7 +115,7 @@ export function TextArea({
   )
 }
 
-/** Plain money input (₦). Keeps the raw string so typing feels natural. */
+/** Plain money input. Keeps the raw string so typing feels natural. */
 export function MoneyInput({
   value,
   onChange,

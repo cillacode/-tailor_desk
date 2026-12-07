@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchOrders, useLoad } from '../lib/data'
 import { ExpensesNotSetUp, fetchAllocations, fetchCategories, pct, shareOf } from '../lib/expenses'
-import { naira, orderTotals } from '../lib/format'
+import { money, orderTotals } from '../lib/format'
 import { ButtonLink, Card, Empty, ErrorNote, Loading, PageTitle, cx } from '../components/ui'
 import { BackIcon } from '../components/Icons'
 import ExpensesSetupNote from '../components/ExpensesSetupNote'
@@ -120,7 +120,7 @@ export default function Expenses() {
         <Card className="flex flex-col gap-3 p-4">
           <div>
             <p className="m-0 text-[13px] text-muted">Orders this month</p>
-            <p className="m-0 mt-0.5 font-display text-[28px] font-semibold">{naira(orderValue)}</p>
+            <p className="m-0 mt-0.5 font-display text-[28px] font-semibold">{money(orderValue)}</p>
           </div>
           {categories.length === 0 ? (
             <p className="m-0 text-sm text-muted">No orders split yet for {label}.</p>
@@ -130,7 +130,7 @@ export default function Expenses() {
                 <div key={name} className="flex flex-col gap-1">
                   <div className="flex justify-between text-sm">
                     <span>{name}</span>
-                    <span className="font-semibold">{naira(value)}</span>
+                    <span className="font-semibold">{money(value)}</span>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-line-soft" aria-hidden="true">
                     <div className="h-full rounded-full bg-accent" style={{ width: `${(value / biggest) * 100}%` }} />
@@ -144,13 +144,13 @@ export default function Expenses() {
             {splitValue > 0 && (
               <div className="flex justify-between">
                 <span className="text-muted">Left over (profit)</span>
-                <span className="font-semibold text-ok">{naira(profit)}</span>
+                <span className="font-semibold text-ok">{money(profit)}</span>
               </div>
             )}
             {notSplit > 0 && (
               <div className="flex justify-between">
                 <span className="text-muted">Not split yet</span>
-                <span className="font-semibold">{naira(notSplit)}</span>
+                <span className="font-semibold">{money(notSplit)}</span>
               </div>
             )}
           </div>
@@ -174,8 +174,8 @@ export default function Expenses() {
                   <p className="m-0 mt-0.5 truncate text-xs text-muted">{o.style}</p>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="m-0 text-sm font-semibold">{naira(total)}</p>
-                  <p className="m-0 mt-0.5 text-xs text-muted">paid {naira(paid)}</p>
+                  <p className="m-0 text-sm font-semibold">{money(total)}</p>
+                  <p className="m-0 mt-0.5 text-xs text-muted">paid {money(paid)}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">

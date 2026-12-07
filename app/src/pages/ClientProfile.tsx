@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { fetchClient, fetchMeasurements, ORDER_SELECT, useLoad } from '../lib/data'
-import { fmtDate, naira, orderTotals, paymentStatus } from '../lib/format'
+import { fmtDate, money, orderTotals, paymentStatus } from '../lib/format'
 import { MEASUREMENT_FIELDS, type Order } from '../lib/types'
 import { openWhatsAppText } from '../lib/share'
 import { ActionBar, Avatar, BackHeader, ButtonLink, Card, ErrorNote, Loading } from '../components/ui'
@@ -162,9 +162,9 @@ export default function ClientProfile() {
                 <p className="m-0 mt-0.5 text-xs text-muted">{fmtDate(o.created_at)}</p>
               </div>
               <div className="text-right">
-                <p className="m-0 text-sm font-semibold">{naira(t.total)}</p>
+                <p className="m-0 text-sm font-semibold">{money(t.total)}</p>
                 <p className={`m-0 mt-0.5 text-xs font-semibold ${t.balance > 0 ? 'text-danger' : 'text-ok'}`}>
-                  {t.balance > 0 ? `${naira(t.balance)} owed` : st}
+                  {t.balance > 0 ? `${money(t.balance)} owed` : st}
                 </p>
               </div>
             </Link>

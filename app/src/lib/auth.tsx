@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 import type { Shop } from './types'
+import { setShopRegion } from './country'
 
 interface AuthState {
   session: Session | null
@@ -31,7 +32,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .upsert({ owner_id: s.user.id }, { onConflict: 'owner_id', ignoreDuplicates: true })
       ;({ data } = await supabase.from('shops').select('*').maybeSingle())
     }
-    setShop((data as Shop) ?? null)
+    const loaded = (data as Shop) ?? null
+    // Money format and WhatsApp numbers follow the shop's country
+    setShopRegion(loaded?.country, loaded?.currency)
+    setShop(loaded)
   }
 
   useEffect(() => {

@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { fetchOrder, useLoad } from '../lib/data'
-import { fillTemplate, fmtDate, invoiceNo, naira, orderTotals } from '../lib/format'
+import { fillTemplate, fmtDate, invoiceNo, money, orderTotals } from '../lib/format'
 import { makeInvoiceFile, sendViaWhatsApp } from '../lib/share'
 import InvoiceSheet from '../components/InvoiceSheet'
 import { ActionBar, BackHeader, Button, Card, ErrorNote, Field, Loading, Segmented, TextArea } from '../components/ui'
@@ -37,9 +37,9 @@ export default function SendInvoice() {
         invoice: no,
         shop: shop.name,
         style: order.style,
-        total: naira(t.total),
-        paid: naira(t.paid),
-        balance: naira(t.balance),
+        total: money(t.total),
+        paid: money(t.paid),
+        balance: money(t.balance),
         due: fmtDate(order.due_date),
       }),
     )

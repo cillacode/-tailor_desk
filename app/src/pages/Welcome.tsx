@@ -4,7 +4,8 @@ import { supabase, uploadFile } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { initials } from '../lib/format'
 import type { Shop } from '../lib/types'
-import { Button, ErrorNote, Field, Segmented } from '../components/ui'
+import { COUNTRIES, countryOf } from '../lib/country'
+import { Button, ErrorNote, Field, Segmented, SelectField } from '../components/ui'
 
 export const DEFAULT_SHOP_NAME = 'My Tailor Shop'
 
@@ -25,6 +26,8 @@ export default function Welcome() {
   const [name, setName] = useState(shop?.name === DEFAULT_SHOP_NAME ? '' : (shop?.name ?? ''))
   const [phone, setPhone] = useState(shop?.phone ?? '')
   const [address, setAddress] = useState(shop?.address ?? '')
+  const [country, setCountry] = useState(shop?.country ?? 'NG')
+  const hasCountry = Boolean(shop && 'country' in shop)
   const [logoUrl, setLogoUrl] = useState(shop?.logo_url ?? '')
   const [bankName, setBankName] = useState(shop?.bank_name ?? '')
   const [accountNumber, setAccountNumber] = useState(shop?.account_number ?? '')
@@ -65,7 +68,9 @@ export default function Welcome() {
   async function submitShop(e: FormEvent) {
     e.preventDefault()
     if (!name.trim()) return setError('Please enter your shop name.')
-    if (await save({ name: name.trim(), phone: phone.trim(), address: address.trim(), logo_url: logoUrl })) setStep(2)
+    const patch: Partial<Shop> = { name: name.trim(), phone: phone.trim(), address: address.trim(), logo_url: logoUrl }
+    if (hasCountry) Object.assign(patch, { country, currency: countryOf(country).currency })
+    if (await save(patch)) setStep(2)
   }
 
   async function submitPayments(e: FormEvent) {
@@ -152,6 +157,15 @@ export default function Welcome() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
+              {hasCountry && (
+                <SelectField label="Country" value={country} onChange={(e) => setCountry(e.target.value)}>
+                  {COUNTRIES.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.name} ({c.currency})
+                    </option>
+                  ))}
+                </SelectField>
+              )}
               <Field
                 label="Shop phone"
                 type="tel"

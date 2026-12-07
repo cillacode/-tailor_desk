@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { fetchClients, useLoad } from '../lib/data'
-import { naira, orderTotals } from '../lib/format'
+import { money, orderTotals } from '../lib/format'
 import type { Client, Order } from '../lib/types'
 import { Avatar, ButtonLink, Card, Empty, ErrorNote, Loading, PageTitle, Pills } from '../components/ui'
 import { PlusIcon, SearchIcon } from '../components/Icons'
@@ -101,7 +101,7 @@ export default function Clients() {
               </div>
               <div className="text-right">
                 <p className={`m-0 text-[13px] font-semibold ${c.owed > 0 ? 'text-danger' : 'text-ok'}`}>
-                  {c.owed > 0 ? naira(c.owed) : 'Paid up'}
+                  {c.owed > 0 ? money(c.owed) : 'Paid up'}
                 </p>
                 <p className="m-0 mt-0.5 text-[11px] text-muted">{c.owed > 0 ? 'balance' : 'no balance'}</p>
               </div>

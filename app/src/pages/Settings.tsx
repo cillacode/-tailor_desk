@@ -1,9 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { supabase, uploadFile } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
-import { naira, toAmount } from '../lib/format'
+import { money, toAmount } from '../lib/format'
+import { COUNTRIES, CURRENCIES, countryOf, currencySymbol } from '../lib/country'
+import { useIsAppAdmin } from '../lib/admin'
+import { Link } from 'react-router-dom'
 import type { PricePreset, Shop } from '../lib/types'
-import { Button, Card, ErrorNote, Field, MoneyInput, PageTitle, Segmented, TextArea } from '../components/ui'
+import { Button, Card, ErrorNote, Field, MoneyInput, PageTitle, Segmented, SelectField, TextArea } from '../components/ui'
 import { ShopBadge } from '../components/Layout'
 import { CloseIcon, LogoutIcon } from '../components/Icons'
 
@@ -19,6 +22,7 @@ export default function Settings() {
   const [np, setNp] = useState({ style: '', label: 'Sewing', amount: '' })
   const [newPassword, setNewPassword] = useState('')
   const [pwNote, setPwNote] = useState<string | null>(null)
+  const isAdmin = useIsAppAdmin()
 
   useEffect(() => {
     if (shop) {
@@ -108,6 +112,37 @@ export default function Settings() {
         <Field label="Shop name" value={form.name} onChange={(e) => set('name', e.target.value)} />
         <Field label="Phone" type="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
         <Field label="Address" value={form.address} onChange={(e) => set('address', e.target.value)} />
+        {'country' in form && (
+          <div className="grid grid-cols-[1.4fr_1fr] gap-2.5">
+            <SelectField
+              label="Country"
+              value={form.country}
+              onChange={(e) => {
+                set('country', e.target.value)
+                set('currency', countryOf(e.target.value).currency)
+              }}
+            >
+              {COUNTRIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.name}
+                </option>
+              ))}
+            </SelectField>
+            <SelectField label="Currency" value={form.currency} onChange={(e) => set('currency', e.target.value)}>
+              {CURRENCIES.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </SelectField>
+          </div>
+        )}
+        {'country' in form && (
+          <p className="m-0 -mt-1.5 text-xs text-muted">
+            Sets the money on invoices and turns local phone numbers like 0803… into WhatsApp numbers for{' '}
+            {countryOf(form.country).name} (+{countryOf(form.country).dial}).
+          </p>
+        )}
       </Section>
 
       <Section title="Invoice">
@@ -179,7 +214,7 @@ export default function Settings() {
               <span className="font-semibold">{p.style}</span> · {p.label}
             </span>
             <span className="flex items-center gap-1 font-semibold">
-              {naira(p.amount)}
+              {money(p.amount)}
               <button
                 type="button"
                 aria-label={`Remove ${p.style} ${p.label}`}
@@ -195,7 +230,7 @@ export default function Settings() {
           <Field label="Style" placeholder="e.g. Agbada set" value={np.style} onChange={(e) => setNp({ ...np, style: e.target.value })} />
           <Field label="Cost name" value={np.label} onChange={(e) => setNp({ ...np, label: e.target.value })} />
           <label className="flex flex-col gap-1.5 text-xs font-semibold text-body">
-            Amount (₦)
+            Amount ({currencySymbol()})
             <MoneyInput label="Preset amount" value={np.amount} onChange={(v) => setNp({ ...np, amount: v })} />
           </label>
           <Button variant="secondary" className="self-end text-accent" onClick={addPreset}>
@@ -221,6 +256,14 @@ export default function Settings() {
           </Button>
         </div>
         {pwNote && <p className="m-0 text-sm text-body">{pwNote}</p>}
+        {isAdmin && (
+          <Link
+            to="/admin"
+            className="flex h-12 items-center justify-center rounded-xl border border-line text-sm font-semibold text-accent hover:bg-canvas"
+          >
+            Owner view: all tailors
+          </Link>
+        )}
         <Button variant="danger" onClick={signOut}>
           <LogoutIcon width={18} height={18} /> Sign out
         </Button>

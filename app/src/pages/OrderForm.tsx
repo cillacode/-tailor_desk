@@ -3,7 +3,8 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { supabase, uploadFile } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { fetchClients, fetchOrder } from '../lib/data'
-import { naira, toAmount, todayISO } from '../lib/format'
+import { money, toAmount, todayISO } from '../lib/format'
+import { currencySymbol } from '../lib/country'
 import { DEFAULT_COST_LINES, type Client, type PricePreset } from '../lib/types'
 import {
   ActionBar,
@@ -263,7 +264,7 @@ export default function OrderForm() {
       <Card className="flex flex-col gap-3 p-4">
         <div className="flex items-center justify-between">
           <h2 className="m-0 text-[15px] font-semibold">Costs</h2>
-          <span className="text-xs text-muted">in ₦</span>
+          <span className="text-xs text-muted">in {currencySymbol()}</span>
         </div>
         {lines.map((l) => (
           <div key={l.key} className="flex items-center gap-2">
@@ -336,11 +337,11 @@ export default function OrderForm() {
         <div className="flex items-end justify-between">
           <div>
             <p className="m-0 text-xs text-muted">Total</p>
-            <p className="m-0 mt-0.5 text-[17px] font-semibold">{naira(total)}</p>
+            <p className="m-0 mt-0.5 text-[17px] font-semibold">{money(total)}</p>
           </div>
           <div className="text-right">
             <p className="m-0 text-xs text-muted">Balance due</p>
-            <p className="m-0 mt-0.5 font-display text-2xl font-semibold text-accent">{naira(balance)}</p>
+            <p className="m-0 mt-0.5 font-display text-2xl font-semibold text-accent">{money(balance)}</p>
           </div>
         </div>
         <Button type="submit" disabled={busy || uploading}>
