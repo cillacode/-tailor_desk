@@ -16,6 +16,8 @@ const InvoiceSheet = forwardRef<HTMLDivElement, { order: Order; shop: Shop | nul
     const c = order.client
     const { isPro } = usePlan()
     const hasBank = Boolean(shop?.bank_name || shop?.account_number)
+    // Cost lines (fabric, sewing…) are private unless the shop chooses to show them
+    const showItems = Boolean(shop?.invoice_show_items)
 
     return (
       <div
@@ -64,21 +66,27 @@ const InvoiceSheet = forwardRef<HTMLDivElement, { order: Order; shop: Shop | nul
         </div>
 
         <div>
-          <div className="flex justify-between border-b border-line pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
-            <span>
-              {order.style}
-              {order.quantity > 1 ? ` × ${order.quantity}` : ''}
-              {order.fabric ? ` · ${order.fabric}` : ''}
-            </span>
+          <div className="flex justify-between gap-3 border-b border-line pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
+            <span>Item</span>
             <span>Amount</span>
           </div>
-          {(order.order_items ?? []).map((i) => (
-            <div key={i.id ?? i.label} className="flex justify-between border-b border-[#F1F1F5] py-1.5 text-[13px]">
-              <span>{i.label}</span>
-              <span className="font-medium">{money(i.amount)}</span>
-            </div>
-          ))}
-          {(order.order_items ?? []).length === 0 && <p className="m-0 py-2 text-[13px] text-muted">No costs added yet.</p>}
+          <div className="flex items-start justify-between gap-3 border-b border-[#F1F1F5] py-2 text-[13px]">
+            <span className="min-w-0">
+              <span className="block font-semibold">
+                {order.style}
+                {order.quantity > 1 ? ` × ${order.quantity}` : ''}
+              </span>
+              {order.fabric && <span className="block text-[11px] text-muted">{order.fabric}</span>}
+            </span>
+            {!showItems && <span className="whitespace-nowrap font-semibold">{money(t.subtotal)}</span>}
+          </div>
+          {showItems &&
+            (order.order_items ?? []).map((i) => (
+              <div key={i.id ?? i.label} className="flex justify-between gap-3 border-b border-[#F1F1F5] py-1.5 pl-3 text-[13px]">
+                <span className="min-w-0">{i.label}</span>
+                <span className="whitespace-nowrap font-medium">{money(i.amount)}</span>
+              </div>
+            ))}
         </div>
 
         <div className="text-[13px]">
@@ -129,7 +137,7 @@ function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between py-0.5">
       <span className="text-muted">{label}</span>
-      <span>{value}</span>
+      <span className="whitespace-nowrap">{value}</span>
     </div>
   )
 }

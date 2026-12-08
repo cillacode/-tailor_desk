@@ -382,3 +382,6 @@ begin
 end $$;
 revoke all on function public.admin_shops() from public, anon;
 grant execute on function public.admin_shops() to authenticated;
+
+-- ===== Invoice cost lines (same as migrations/006) =====
+alter table public.shops add column if not exists invoice_show_items boolean not null default false;

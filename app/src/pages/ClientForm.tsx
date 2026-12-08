@@ -48,7 +48,8 @@ export default function ClientForm() {
     const newId = res.data.id as string
     // Coming from "new order"? Go back there with this client picked.
     const back = params.get('return')
-    if (back === 'order') nav(`/orders/new?client=${newId}`, { replace: true })
+    // From a new order: take measurements first, then come back to the order
+    if (back === 'order') nav(`/clients/${newId}/measurements?first=1&return=order`, { replace: true })
     else if (id) nav(`/clients/${newId}`, { replace: true })
     else nav(`/clients/${newId}/measurements?first=1`, { replace: true })
   }
@@ -98,7 +99,7 @@ export default function ClientForm() {
             : id
               ? 'Save changes'
               : params.get('return') === 'order'
-                ? 'Save & continue order'
+                ? 'Save & add measurements'
                 : 'Save & add measurements'}
         </Button>
       </ActionBar>

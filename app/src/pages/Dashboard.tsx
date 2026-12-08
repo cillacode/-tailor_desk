@@ -56,8 +56,9 @@ export default function Dashboard() {
             {shop?.name ? <span className="sr-only">, {shop.name}</span> : null}
           </h1>
         </div>
-        <Link to="/settings" aria-label="Shop settings" className="md:hidden">
+        <Link to="/settings" className="flex shrink-0 flex-col items-center gap-1 md:hidden">
           <ShopBadge size={44} />
+          <span className="text-[11px] font-semibold text-accent">Settings</span>
         </Link>
         <div className="hidden gap-2.5 md:flex">
           <ButtonLink to="/clients/new" variant="secondary" className="min-h-11 text-sm">

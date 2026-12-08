@@ -32,6 +32,8 @@ export interface Shop {
   currency?: string
   /** Pro until this date (trial or paid). Missing until migration 005 is run. */
   pro_until?: string | null
+  /** Show each cost line on invoices. Missing until migration 006 is run (treated as off). */
+  invoice_show_items?: boolean
 }
 
 export interface Client {

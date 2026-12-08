@@ -1,1 +1,3 @@
+# Missing build files must not get the app page (old phones would load HTML as code)
+/assets/*  /404  404
 /*    /index.html   200
