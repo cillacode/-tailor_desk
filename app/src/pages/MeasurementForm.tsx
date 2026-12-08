@@ -42,6 +42,10 @@ export default function MeasurementForm() {
     ...Object.keys(values).filter((k) => !MEASUREMENT_FIELDS[client.gender].includes(k)),
   ]
 
+  // Came here while creating an order: carry on to the order after measurements
+  const forOrder = params.get('return') === 'order'
+  const next = forOrder ? `/orders/new?client=${id}` : `/clients/${id}`
+
   async function save(e: FormEvent) {
     e.preventDefault()
     setBusy(true)
@@ -52,7 +56,7 @@ export default function MeasurementForm() {
       .insert({ client_id: id, values: clean, unit, notes, taken_at: date })
     setBusy(false)
     if (error) setError(error.message)
-    else nav(`/clients/${id}`, { replace: true })
+    else nav(next, { replace: true })
   }
 
   function addField() {
@@ -67,7 +71,9 @@ export default function MeasurementForm() {
       <BackHeader title={`Measurements · ${client.name}`} to={`/clients/${id}`} />
       {params.get('first') && (
         <p className="m-0 rounded-xl bg-accent-soft px-4 py-3 text-sm text-accent-ink">
-          Client saved. Add their measurements now, or skip and do it later.
+          {forOrder
+            ? 'Client saved. Add their measurements, then you’ll create the order.'
+            : 'Client saved. Add their measurements now, or skip and do it later.'}
         </p>
       )}
       {error && <ErrorNote message={error} />}
@@ -111,11 +117,11 @@ export default function MeasurementForm() {
 
       <ActionBar>
         <Button type="submit" disabled={busy}>
-          {busy ? 'Saving…' : 'Save measurements'}
+          {busy ? 'Saving…' : forOrder ? 'Save & create order' : 'Save measurements'}
         </Button>
         {params.get('first') && (
-          <button type="button" className="py-1 text-sm font-semibold text-muted" onClick={() => nav(`/clients/${id}`)}>
-            Skip for now
+          <button type="button" className="py-1 text-sm font-semibold text-muted" onClick={() => nav(next)}>
+            {forOrder ? 'Skip, create order without measurements' : 'Skip for now'}
           </button>
         )}
       </ActionBar>
