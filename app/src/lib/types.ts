@@ -30,6 +30,8 @@ export interface Shop {
   country?: string
   /** ISO currency code, e.g. NGN. */
   currency?: string
+  /** Show each cost line on invoices. Missing until migration 006 is run (treated as off). */
+  invoice_show_items?: boolean
 }
 
 export interface Client {

@@ -252,3 +252,6 @@ grant execute on function public.is_app_admin() to authenticated;
 
 -- 4. Make yourself the owner: put your sign-in email below, remove the "--", and run this line.
 -- insert into public.app_admins (user_id) select id from auth.users where email = 'YOUR-EMAIL-HERE' on conflict do nothing;
+
+-- ===== Invoice cost lines (same as migrations/006) =====
+alter table public.shops add column if not exists invoice_show_items boolean not null default false;

@@ -1,8 +1,34 @@
 import { waPhone } from './format'
 
+/**
+ * Load a part of the app on demand. After an update, a phone still running the old
+ * version asks for files that no longer exist: reload once to get the new version.
+ */
+export async function loadPart<T>(load: () => Promise<T>): Promise<T> {
+  try {
+    return await load()
+  } catch (e) {
+    if (reloadForUpdate()) throw new Error('Tailor Desk was updated. Reloading, then please try again.')
+    throw e
+  }
+}
+
+/** Reload at most once a minute, so a real network problem can't cause a reload loop. */
+export function reloadForUpdate() {
+  try {
+    const last = Number(sessionStorage.getItem('td-update-reload') || 0)
+    if (Date.now() - last < 60_000) return false
+    sessionStorage.setItem('td-update-reload', String(Date.now()))
+  } catch {
+    // storage blocked: still reload once
+  }
+  window.location.reload()
+  return true
+}
+
 /** Draw the invoice element onto a canvas (2× for sharp text on phones). */
 async function renderCanvas(node: HTMLElement) {
-  const { toCanvas } = await import('html-to-image')
+  const { toCanvas } = await loadPart(() => import('html-to-image'))
   return toCanvas(node, { pixelRatio: 2, backgroundColor: '#ffffff', cacheBust: true })
 }
 
@@ -17,7 +43,7 @@ export async function makeInvoiceFile(node: HTMLElement, kind: 'pdf' | 'image', 
   // A4 width; the page is as tall as the invoice so nothing is cut off
   const w = 210
   const imgH = (canvas.height / canvas.width) * w
-  const { jsPDF } = await import('jspdf')
+  const { jsPDF } = await loadPart(() => import('jspdf'))
   const pdf = new jsPDF({ unit: 'mm', format: [w, Math.max(297, imgH)], compress: true })
   pdf.addImage(canvas.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, w, imgH)
   return new File([pdf.output('blob')], `${baseName}.pdf`, { type: 'application/pdf' })

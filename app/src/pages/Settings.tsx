@@ -153,6 +153,23 @@ export default function Settings() {
           hint="Invoices are numbered automatically, e.g. INV-0001"
         />
         <Field label="Footer note" value={form.footer_note} onChange={(e) => set('footer_note', e.target.value)} />
+        {'invoice_show_items' in form && (
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line p-3">
+            <input
+              type="checkbox"
+              checked={Boolean(form.invoice_show_items)}
+              onChange={(e) => set('invoice_show_items', e.target.checked)}
+              className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--color-accent)]"
+            />
+            <span className="text-sm">
+              <span className="block font-semibold">Show each cost on invoices</span>
+              <span className="block text-xs text-muted">
+                Off: clients see the garment, subtotal, discount, total, payments and balance, not your fabric or sewing
+                costs.
+              </span>
+            </span>
+          </label>
+        )}
         <Field label="Bank name" value={form.bank_name} onChange={(e) => set('bank_name', e.target.value)} />
         <div className="grid grid-cols-2 gap-2.5">
           <Field
