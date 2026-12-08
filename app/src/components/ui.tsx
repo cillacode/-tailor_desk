@@ -6,7 +6,7 @@ import type {
   TextareaHTMLAttributes,
 } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { BackIcon } from './Icons'
+import { BackIcon, HomeIcon } from './Icons'
 import { initials } from '../lib/format'
 import { STAGES, type Stage } from '../lib/types'
 
@@ -178,6 +178,15 @@ export function BackHeader({ title, to, right }: { title: string; to?: string; r
       </button>
       <h1 className="m-0 min-w-0 flex-1 truncate text-[18px] font-semibold">{title}</h1>
       {right}
+      {/* Phones have no menu on these pages: one tap back to the dashboard */}
+      <Link
+        to="/"
+        aria-label="Home"
+        className="flex h-11 shrink-0 flex-col items-center justify-center rounded-xl border border-line bg-white px-2.5 text-accent md:hidden"
+      >
+        <HomeIcon width={18} height={18} />
+        <span className="text-[10px] font-semibold leading-none">Home</span>
+      </Link>
     </header>
   )
 }
